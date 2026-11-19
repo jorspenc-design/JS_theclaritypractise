@@ -63,7 +63,7 @@ const audiences = [
           <a href="/how-we-work" class="btn-ghost">See how I work</a>
         </div>
         <p class="mt-12 flex items-center gap-3 text-sm text-warm-grey">
-          <ArchMark class="h-5 w-auto text-slate" />
+          <ArchMark class="h-5 w-auto text-night" />
           <span>A human approach to systems and AI</span>
         </p>
       </div>
@@ -71,7 +71,7 @@ const audiences = [
   </section>
 
   <!-- CREDIBILITY STRIP -->
-  <section class="bg-slate text-ivory">
+  <section class="bg-night text-ivory">
     <div class="max-w-6xl mx-auto px-6 py-10 grid gap-8 sm:grid-cols-3 sm:divide-x sm:divide-ivory/15">
       {[
         { big: '14+ years', small: 'in business and ministry operations' },
@@ -97,7 +97,7 @@ const audiences = [
         <p>
           Their volunteers are unclear. Their inbox is heavy. Their tools are scattered across six platforms that don’t talk to each other. AI showed up and made the noise louder, and every conference, podcast, and consultant seems to be selling something that doesn’t quite fit a 200 person church with a part-time admin.
         </p>
-        <blockquote class="border-l-2 border-brass pl-6 py-1 font-serif italic text-2xl leading-snug text-slate">
+        <blockquote class="border-l-2 border-brass pl-6 py-1 font-serif italic text-2xl leading-snug text-night">
           You’re not behind. You’re under-resourced and over-asked, and that’s a system problem, not a leadership failure.
         </blockquote>
         <p>If that’s the room you’re in, welcome.</p>
@@ -122,7 +122,7 @@ const audiences = [
           {phases.map((p, i) => (
             <div class="card card-lift p-7 pt-6 flex flex-col" data-reveal style={`--reveal-delay:${i * 110}ms`}>
               <span class="inline-flex h-[52px] w-[52px] items-center justify-center rounded-full bg-ivory border border-brass/50 font-serif italic text-xl text-brass-ink">{p.num}</span>
-              <h3 class="mt-6 font-serif font-semibold text-xl text-slate leading-snug">{p.title}</h3>
+              <h3 class="mt-6 font-serif font-semibold text-xl text-night leading-snug">{p.title}</h3>
               <p class="mt-3 text-[15px] leading-relaxed text-ink/80">{p.body}</p>
             </div>
           ))}
@@ -153,10 +153,10 @@ const audiences = [
       <div class="mt-12 grid gap-6 md:grid-cols-3">
         {audiences.map((a, i) => (
           <div class="group card card-lift p-8" data-reveal style={`--reveal-delay:${i * 110}ms`}>
-            <span class="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-slate/[0.07] text-slate transition-colors duration-300 group-hover:bg-slate group-hover:text-ivory">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-night/[0.07] text-night transition-colors duration-300 group-hover:bg-night group-hover:text-ivory">
               <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={a.icon} /></svg>
             </span>
-            <h3 class="mt-6 font-serif font-semibold text-2xl text-slate">{a.title}</h3>
+            <h3 class="mt-6 font-serif font-semibold text-2xl text-night">{a.title}</h3>
             <p class="mt-3 leading-relaxed text-ink/80">{a.body}</p>
           </div>
         ))}
@@ -165,7 +165,7 @@ const audiences = [
   </section>
 
   <!-- CONVICTION -->
-  <section class="on-dark relative overflow-hidden bg-slate">
+  <section class="on-dark relative overflow-hidden bg-night">
     <ArchLine class="pointer-events-none absolute -right-20 -top-24 w-[420px] text-ivory/[0.06]" width={1.2} />
     <div class="relative max-w-6xl mx-auto px-6 py-24 md:py-28 grid gap-12 md:grid-cols-[1.25fr_1fr] items-center">
       <div data-reveal>
@@ -191,9 +191,9 @@ const audiences = [
   </section>
 
   <!-- ROMAN ROAD -->
-  <section class="on-dark relative overflow-hidden bg-slate">
+  <section class="on-dark on-pine relative overflow-hidden bg-pine">
     <img src="/images/roman-aqueduct.jpg" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 h-full w-full object-cover" style="object-position:center 60%;" />
-    <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(43,76,111,0.97) 0%, rgba(43,76,111,0.9) 42%, rgba(43,76,111,0.55) 70%, rgba(43,76,111,0.35) 100%);" aria-hidden="true"></div>
+    <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(47,74,58,0.97) 0%, rgba(47,74,58,0.9) 42%, rgba(47,74,58,0.55) 70%, rgba(47,74,58,0.35) 100%);" aria-hidden="true"></div>
     <div class="relative max-w-6xl mx-auto px-6 py-24 md:py-32">
       <div class="max-w-[560px]" data-reveal>
         <span class="section-label">The founding essay</span>

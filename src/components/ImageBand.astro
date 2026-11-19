@@ -9,20 +9,20 @@ interface Props {
   alt?: string;
   /** CSS object-position for the photo, e.g. 'center 40%' */
   position?: string;
-  overlay?: 'slate' | 'olive' | 'light' | 'none';
+  overlay?: 'night' | 'olive' | 'light' | 'none';
   height?: 'sm' | 'md' | 'lg';
   eyebrow?: string;
   quote?: string;
   attribution?: string;
 }
 const {
-  src, alt = '', position = 'center', overlay = 'slate', height = 'md',
+  src, alt = '', position = 'center', overlay = 'night', height = 'md',
   eyebrow, quote, attribution,
 } = Astro.props;
 
 const h = { sm: 'min-h-[260px] md:min-h-[320px]', md: 'min-h-[380px] md:min-h-[460px]', lg: 'min-h-[460px] md:min-h-[560px]' }[height];
 const shade = {
-  slate: 'bg-gradient-to-t from-slate/90 via-slate/60 to-slate/35',
+  night: 'bg-gradient-to-t from-night/90 via-night/60 to-night/35',
   olive: 'bg-gradient-to-t from-olive/90 via-olive/60 to-olive/30',
   light: 'bg-gradient-to-t from-ivory/70 via-ivory/20 to-transparent',
   none:  '',

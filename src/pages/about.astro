@@ -21,7 +21,7 @@ const credentials = [
 
   <!-- HEADER + PORTRAIT -->
   <section class="relative overflow-hidden bg-gradient-to-b from-ivory to-[#F1EBE1] border-b border-stone/70">
-    <ArchLine class="pointer-events-none absolute -left-24 -bottom-28 w-[420px] text-slate/[0.07]" width={1.4} />
+    <ArchLine class="pointer-events-none absolute -left-24 -bottom-28 w-[420px] text-night/[0.07]" width={1.4} />
     <div class="relative max-w-6xl mx-auto px-6 pt-20 md:pt-28 pb-16 grid gap-12 lg:grid-cols-[1.2fr_0.8fr] items-center">
       <div>
         <span class="section-label">About</span>
@@ -35,7 +35,7 @@ const credentials = [
         <img
           src="/images/js-portrait.jpg"
           alt="Joshua Spence"
-          class="relative w-full aspect-[4/5] rounded-xl object-cover object-top shadow-[0_24px_50px_-30px_rgba(43,76,111,0.8)]"
+          class="relative w-full aspect-[4/5] rounded-xl object-cover object-top shadow-[0_24px_50px_-30px_rgba(16,25,21,0.8)]"
         />
       </div>
     </div>
@@ -46,7 +46,7 @@ const credentials = [
     <div class="max-w-6xl mx-auto px-6 grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
       <div data-reveal>
         <div class="lg:sticky lg:top-28">
-          <p class="font-serif italic text-3xl leading-snug text-slate">
+          <p class="font-serif italic text-3xl leading-snug text-night">
             Technology should serve people, not consume them.
           </p>
           <span class="brass-rule mt-6"></span>
@@ -65,7 +65,7 @@ const credentials = [
         <p>
           The work itself is practical. Building systems, putting AI to work thoughtfully, clarifying communications, documenting operations, structuring donor and member care, designing onboarding, and helping leaders make sense of a digital world that keeps moving the goalposts.
         </p>
-        <p class="font-serif text-2xl leading-snug text-slate">
+        <p class="font-serif text-2xl leading-snug text-night">
           But the heart of it is pastoral. Healthy organizations are built the same way healthy people are, through clarity, trust, rhythm, and a refusal to mistake activity for fruitfulness.
         </p>
       </div>
@@ -81,7 +81,7 @@ const credentials = [
       <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {credentials.map((c, i) => (
           <div class="card card-lift p-7" data-reveal style={`--reveal-delay:${(i % 3) * 100}ms`}>
-            <p class="font-serif font-semibold text-2xl text-slate">{c.big}</p>
+            <p class="font-serif font-semibold text-2xl text-night">{c.big}</p>
             <p class="mt-1.5 text-ink/80">{c.small}</p>
           </div>
         ))}

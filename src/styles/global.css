@@ -2,9 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Brand tokens, mirrored from tailwind.config.mjs (Visual Identity Guide v2) */
+/* Brand tokens, mirrored from tailwind.config.mjs (Visual Identity Guide v3.2) */
 :root {
-  --color-slate:     #2B4C6F;
+  --color-night:     #101915;
+  --color-pine:      #2F4A3A;
   --color-charcoal:  #2B2B2B;
   --color-ivory:     #F7F3ED;
   --color-paper:     #FBF9F5;
@@ -28,7 +29,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif text-slate;
+    @apply font-serif text-night;
     font-optical-sizing: auto;
   }
 
@@ -43,22 +44,22 @@
 }
 
 @layer components {
-  /* Buttons: Deep Slate is the primary action color */
+  /* Buttons: Night Pine is the primary action color */
   .btn-primary {
-    @apply inline-flex items-center gap-2 px-6 py-3 bg-slate text-ivory font-sans font-medium text-[15px] rounded-md
-           transition-all duration-200 hover:bg-slate-deep hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-12px_rgba(43,76,111,0.6)];
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-night text-ivory font-sans font-medium text-[15px] rounded-md
+           transition-all duration-200 hover:bg-pine hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-12px_rgba(16,25,21,0.6)];
   }
   .btn-primary-lg {
     @apply btn-primary px-8 py-4 text-base;
   }
   .btn-light {
-    @apply inline-flex items-center gap-2 px-8 py-4 bg-ivory text-slate font-sans font-medium rounded-md
+    @apply inline-flex items-center gap-2 px-8 py-4 bg-ivory text-night font-sans font-medium rounded-md
            transition-all duration-200 hover:bg-paper hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-14px_rgba(0,0,0,0.6)];
   }
   .btn-ghost {
-    @apply inline-flex items-center gap-1.5 text-slate font-sans font-medium text-[15px]
+    @apply inline-flex items-center gap-1.5 text-night font-sans font-medium text-[15px]
            underline underline-offset-[6px] decoration-brass/60 decoration-[1.5px]
-           hover:decoration-slate transition-colors duration-200;
+           hover:decoration-night transition-colors duration-200;
   }
   .btn-outline-light {
     @apply inline-flex items-center gap-2 px-6 py-3 border border-ivory/40 text-ivory font-sans font-medium text-[15px] rounded-md
@@ -79,11 +80,13 @@
   }
   .on-dark .section-label,
   .section-label.on-dark { @apply text-brass; }
+  /* Brass fails AA for small text on Deep Pine (3.1), so labels there use Parchment. The brass rule stays. */
+  .on-pine .section-label { color: #EFE7D8; }
 
   .prose-cap { @apply max-w-[680px]; }
 
-  .h-display { @apply font-serif font-semibold text-slate leading-[1.04] tracking-[-0.015em]; }
-  .h-section { @apply font-serif font-semibold text-slate leading-[1.15] tracking-[-0.01em] text-3xl md:text-[2.6rem]; }
+  .h-display { @apply font-serif font-semibold text-night leading-[1.04] tracking-[-0.015em]; }
+  .h-section { @apply font-serif font-semibold text-night leading-[1.15] tracking-[-0.01em] text-3xl md:text-[2.6rem]; }
   .accent    { @apply font-serif italic font-normal text-clay; }
   .on-dark .accent { color: #D9A68E; }
 
@@ -93,7 +96,7 @@
     @apply bg-paper border border-stone/80 rounded-xl transition-all duration-300;
   }
   .card-lift:hover {
-    @apply -translate-y-1 border-brass/60 shadow-[0_18px_40px_-24px_rgba(43,76,111,0.45)];
+    @apply -translate-y-1 border-brass/60 shadow-[0_18px_40px_-24px_rgba(16,25,21,0.45)];
   }
 
   .brass-rule { @apply block h-px w-14 bg-brass; }

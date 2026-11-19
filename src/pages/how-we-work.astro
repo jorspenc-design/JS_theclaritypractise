@@ -54,14 +54,14 @@ const phases = [
   <!-- INTRO -->
   <section class="bg-paper py-20">
     <div class="max-w-6xl mx-auto px-6 grid gap-10 md:grid-cols-[1fr_1.4fr] items-start">
-      <p class="font-serif italic text-3xl leading-snug text-slate" data-reveal>
+      <p class="font-serif italic text-3xl leading-snug text-night" data-reveal>
         Most consulting starts by selling you something. This starts by listening.
       </p>
       <div class="space-y-5 text-lg leading-relaxed text-ink/85" data-reveal style="--reveal-delay:120ms">
         <p>
           It's a 90 minute paid diagnostic, not a sales call dressed up as a strategy session. By the end, you'll have a written summary that names what's actually going on in your ministry, what AI and systems can realistically do for you, and what a faithful next step looks like. That might mean working together, working with someone else, or simply doing the next right thing on your own.
         </p>
-        <p class="font-medium text-slate">The conversation moves through four phases.</p>
+        <p class="font-medium text-night">The conversation moves through four phases.</p>
       </div>
     </div>
   </section>
@@ -71,11 +71,11 @@ const phases = [
     <div class="max-w-6xl mx-auto px-6 grid gap-5 md:grid-cols-[1.35fr_1fr]">
       <figure class="relative overflow-hidden rounded-2xl aspect-[16/10] md:aspect-auto md:h-[380px]" data-reveal>
         <img src="/images/laptop-desk.jpg" alt="An open laptop on a wooden desk" loading="lazy" class="h-full w-full object-cover" style="object-position:center 55%;" />
-        <figcaption class="absolute left-4 bottom-4 rounded-full bg-ivory/90 backdrop-blur px-4 py-1.5 text-[13px] font-medium text-slate">The practical face</figcaption>
+        <figcaption class="absolute left-4 bottom-4 rounded-full bg-ivory/90 backdrop-blur px-4 py-1.5 text-[13px] font-medium text-night">The practical face</figcaption>
       </figure>
       <figure class="relative overflow-hidden rounded-2xl aspect-[4/3] md:aspect-auto md:h-[380px]" data-reveal style="--reveal-delay:120ms">
         <img src="/images/bible-table.jpg" alt="An open Bible on a wooden table" loading="lazy" class="h-full w-full object-cover" style="object-position:center 35%;" />
-        <figcaption class="absolute left-4 bottom-4 rounded-full bg-ivory/90 backdrop-blur px-4 py-1.5 text-[13px] font-medium text-slate">The ethical face</figcaption>
+        <figcaption class="absolute left-4 bottom-4 rounded-full bg-ivory/90 backdrop-blur px-4 py-1.5 text-[13px] font-medium text-night">The ethical face</figcaption>
       </figure>
     </div>
   </section>
@@ -87,12 +87,12 @@ const phases = [
         <div class="absolute left-[27px] md:left-[35px] top-4 bottom-4 w-px bg-gradient-to-b from-brass/70 via-brass/40 to-brass/0" aria-hidden="true"></div>
         {phases.map((p, i) => (
           <li class="relative grid grid-cols-[56px_1fr] md:grid-cols-[72px_1fr] gap-6 md:gap-10 pb-14 last:pb-0" data-reveal style={`--reveal-delay:${i * 80}ms`}>
-            <span class="relative z-10 flex h-14 w-14 md:h-[72px] md:w-[72px] items-center justify-center rounded-full bg-slate text-ivory font-serif italic text-xl md:text-2xl shadow-[0_8px_20px_-12px_rgba(43,76,111,0.8)]">
+            <span class="relative z-10 flex h-14 w-14 md:h-[72px] md:w-[72px] items-center justify-center rounded-full bg-night text-ivory font-serif italic text-xl md:text-2xl shadow-[0_8px_20px_-12px_rgba(16,25,21,0.8)]">
               {p.num}
             </span>
             <div class="card p-7 md:p-10">
               <p class="text-xs font-medium uppercase tracking-[0.14em] text-brass-ink">Phase {p.num}</p>
-              <h2 class="mt-3 font-serif font-semibold text-3xl md:text-[2.2rem] text-slate leading-tight">{p.title}</h2>
+              <h2 class="mt-3 font-serif font-semibold text-3xl md:text-[2.2rem] text-night leading-tight">{p.title}</h2>
               <div class="mt-5 space-y-4 text-lg leading-relaxed text-ink/85">
                 {p.paras.map(t => <p>{t}</p>)}
               </div>
@@ -114,7 +114,7 @@ const phases = [
           </p>
           <a href="/services" class="btn-ghost mt-6">See all plans and pricing <span class="btn-arrow">→</span></a>
         </div>
-        <div class="rounded-xl bg-slate text-ivory p-7">
+        <div class="rounded-xl bg-night text-ivory p-7">
           <p class="font-serif font-semibold text-2xl">It starts free.</p>
           <p class="mt-2 text-ivory/80 leading-relaxed">A 30 minute Clarity Call comes first, to make sure we're a good fit before any money changes hands.</p>
           <a href="/book" class="btn-light mt-6 !px-6 !py-3">Book the free call <span class="btn-arrow">→</span></a>

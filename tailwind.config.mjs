@@ -1,12 +1,12 @@
 /** @type {import('tailwindcss').Config} */
-// Brand palette from the Joshua Spence Visual Identity Guide, version 2.
+// Brand palette from the Joshua Spence Visual Identity Guide, version 3.2 (Night Pine replaced Deep Slate, Nov 2026).
 export default {
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        slate:       '#2B4C6F', // Deep Slate: headlines, primary buttons, the arch
-        'slate-deep':'#223D5A', // hover state for Deep Slate
+        night:       '#101915', // Night Pine: headlines, primary buttons, the arch, dark bands
+        pine:        '#2F4A3A', // Deep Pine: hover state and the second dark band
         charcoal:    '#2B2B2B', // body text
         ink:         '#2B2B2B', // alias for body text
         ivory:       '#F7F3ED', // default canvas

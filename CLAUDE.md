@@ -23,7 +23,7 @@ npm run preview    # serve the built dist/
 
 ## Brand
 
-The site follows the Joshua Spence Visual Identity Guide (v2, October 2026).
+The site follows the Joshua Spence Visual Identity Guide (v3.2, November 2026). Night Pine #101915 replaced Deep Slate #2B4C6F as the primary color in November 2026; there is no blue in the brand palette.
 
 - **Logo:** the keystone arch. Use `src/components/Logo.astro` (arch + "Joshua Spence" wordmark)
   or `ArchMark.astro` (mark alone). Never redraw the arch, recolor the keystone (always brass),
@@ -39,7 +39,8 @@ Defined in `tailwind.config.mjs` and mirrored as CSS variables in `src/styles/gl
 
 | Token        | Value     | Purpose                                         |
 |--------------|-----------|-------------------------------------------------|
-| `slate`      | #2B4C6F   | Deep Slate: headlines, primary buttons, the arch |
+| `night`      | #101915   | Night Pine: headlines, primary buttons, the arch, dark bands |
+| `pine`       | #2F4A3A   | Deep Pine: button hover, the second dark band (Roman Road) |
 | `charcoal`/`ink` | #2B2B2B | Body text                                     |
 | `ivory`      | #F7F3ED   | Default background (never pure white)           |
 | `paper`      | #FBF9F5   | Lifted surfaces and cards                       |
@@ -50,10 +51,12 @@ Defined in `tailwind.config.mjs` and mirrored as CSS variables in `src/styles/gl
 | `warm-grey`  | #6B6660   | Captions and metadata                           |
 | `olive`      | #3A3D2E   | Footer                                          |
 
+Links stay underlined: headlines (Night Pine) and body text (Charcoal) are close in value, so color alone can't mark a link.
+
 ## Components
 
 - `PageHeader.astro`: eyebrow, headline with optional italic accent, lede, faint arch watermark
-- `CtaBand.astro`: Deep Slate closing call to action with arch watermark
+- `CtaBand.astro`: Night Pine closing call to action with arch watermark
 - `ArchLine.astro`: outline arch for decoration (`draw` animates it on scroll)
 - Add `data-reveal` to any element to fade it in on scroll. Content stays visible without JavaScript.
 

@@ -164,7 +164,7 @@ const faqSchema = {
     <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-ivory/40 via-ivory/55 to-ivory" aria-hidden="true"></div>
     <div class="relative max-w-6xl mx-auto px-6">
       <span class="section-label">Services and pricing</span>
-      <h1 class="mt-4 text-5xl md:text-6xl font-serif font-semibold text-slate leading-[1.04] tracking-[-0.015em]">
+      <h1 class="mt-4 text-5xl md:text-6xl font-serif font-semibold text-night leading-[1.04] tracking-[-0.015em]">
         Plans and <span class="accent">pricing.</span>
       </h1>
       <p class="mt-6 text-xl text-ink/85 leading-relaxed max-w-[600px]">
@@ -175,10 +175,10 @@ const faqSchema = {
       <ul class="mt-10 grid gap-3 sm:grid-cols-3 max-w-[760px]">
         {plans.map(p => (
           <li>
-            <a href="#plans" class={`group flex h-full flex-col rounded-xl px-5 py-4 transition-all duration-300 hover:-translate-y-0.5 ${p.recommended ? 'bg-slate text-ivory' : 'bg-paper/90 border border-stone hover:border-brass/60'}`}>
-              <span class={`font-serif text-lg font-semibold ${p.recommended ? 'text-ivory' : 'text-slate'}`}>{p.name}</span>
+            <a href="#plans" class={`group flex h-full flex-col rounded-xl px-5 py-4 transition-all duration-300 hover:-translate-y-0.5 ${p.recommended ? 'bg-night text-ivory' : 'bg-paper/90 border border-stone hover:border-brass/60'}`}>
+              <span class={`font-serif text-lg font-semibold ${p.recommended ? 'text-ivory' : 'text-night'}`}>{p.name}</span>
               <span class={`mt-1 text-sm ${p.recommended ? 'text-ivory/70' : 'text-warm-grey'}`}>
-                from <span class={`font-serif text-2xl font-semibold ${p.recommended ? 'text-ivory' : 'text-slate'}`}>{p.prices.small || p.prices.standard}</span>/mo
+                from <span class={`font-serif text-2xl font-semibold ${p.recommended ? 'text-ivory' : 'text-night'}`}>{p.prices.small || p.prices.standard}</span>/mo
               </span>
             </a>
           </li>
@@ -194,7 +194,7 @@ const faqSchema = {
       <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12">
         <div>
           <span class="section-label">The next 90 days</span>
-          <h2 class="mt-4 text-3xl md:text-4xl font-serif font-semibold text-slate leading-snug max-w-[760px]">
+          <h2 class="mt-4 text-3xl md:text-4xl font-serif font-semibold text-night leading-snug max-w-[760px]">
             Real answers for <span class="accent">real problems.</span>
           </h2>
           <p class="mt-5 text-lg text-ink/85 leading-relaxed max-w-[640px]">
@@ -203,9 +203,9 @@ const faqSchema = {
         </div>
 
         <!-- Detail panel: sits in the open space top right on large screens once JavaScript runs -->
-        <div class="tl-panel self-start min-h-[250px] rounded-xl border-l-2 border-brass bg-ivory px-6 py-5 shadow-[0_18px_40px_-28px_rgba(43,76,111,0.5)]" aria-live="polite">
+        <div class="tl-panel self-start min-h-[250px] rounded-xl border-l-2 border-brass bg-ivory px-6 py-5 shadow-[0_18px_40px_-28px_rgba(16,25,21,0.5)]" aria-live="polite">
           <p class="text-xs uppercase tracking-[0.14em] font-medium text-brass-ink" data-tl-when>{timeline[0].when}</p>
-          <p class="mt-2 text-xl font-serif font-semibold text-slate" data-tl-title>{timeline[0].title}</p>
+          <p class="mt-2 text-xl font-serif font-semibold text-night" data-tl-title>{timeline[0].title}</p>
           <p class="mt-2 text-ink/85 leading-relaxed" data-tl-body>{timeline[0].body}</p>
         </div>
       </div>
@@ -238,7 +238,7 @@ const faqSchema = {
                   aria-hidden="true"
                 >{i + 1}</span>
                 <span class="block pt-1.5 md:pt-0 text-xs uppercase tracking-[0.14em] font-medium text-brass-ink">{step.when}</span>
-                <h3 class="tl-title mt-2 text-xl font-serif font-semibold text-slate transition-colors">{step.title}</h3>
+                <h3 class="tl-title mt-2 text-xl font-serif font-semibold text-night transition-colors">{step.title}</h3>
               </button>
               <p class="tl-body mt-2 text-ink/85 leading-relaxed">{step.body}</p>
             </li>
@@ -246,7 +246,7 @@ const faqSchema = {
         </ol>
       </div>
 
-      <p class="mt-12 max-w-[680px] border-l-2 border-brass pl-5 font-serif text-xl text-slate leading-snug">
+      <p class="mt-12 max-w-[680px] border-l-2 border-brass pl-5 font-serif text-xl text-night leading-snug">
         The pace looks a little different on Counsel, Steward, and Partner. The process stays the same. Real problems, found through real conversations, solved with real systems that produce real results.
       </p>
     </div>
@@ -256,7 +256,7 @@ const faqSchema = {
   <section id="plans" class="bg-ivory pt-16 pb-20 md:pt-20 scroll-mt-20">
     <div class="max-w-6xl mx-auto px-6">
       <span class="section-label">The plans</span>
-      <h2 class="mt-4 mb-8 text-3xl md:text-4xl font-serif font-semibold text-slate leading-snug">
+      <h2 class="mt-4 mb-8 text-3xl md:text-4xl font-serif font-semibold text-night leading-snug">
         Choose by what you're <span class="accent">carrying.</span>
       </h2>
 
@@ -268,7 +268,7 @@ const faqSchema = {
         class="inline-flex flex-wrap rounded-xl border border-stone bg-paper p-1.5 gap-1 shadow-sm"
       >
         <button type="button" role="radio" aria-checked="true" data-band="0"
-          class="band-option rounded-md px-4 py-2 text-sm font-medium transition-colors bg-slate text-ivory">
+          class="band-option rounded-md px-4 py-2 text-sm font-medium transition-colors bg-night text-ivory">
           Under $500K
           <span class="ml-1.5 inline-block rounded-full bg-clay px-2 py-0.5 text-xs font-medium text-ivory align-middle">20% off</span>
         </button>
@@ -285,9 +285,9 @@ const faqSchema = {
       <!-- Plan cards -->
       <div class="mt-8 grid gap-6 lg:grid-cols-3 items-start">
         {plans.map(p => (
-          <div data-reveal class={`relative flex flex-col rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 ${p.recommended ? 'bg-slate text-ivory shadow-[0_24px_50px_-28px_rgba(43,76,111,0.9)] on-dark' : 'bg-paper border border-stone hover:border-brass/60 hover:shadow-[0_18px_40px_-24px_rgba(43,76,111,0.45)]'}`}>
+          <div data-reveal class={`relative flex flex-col rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 ${p.recommended ? 'bg-night text-ivory shadow-[0_24px_50px_-28px_rgba(16,25,21,0.9)] on-dark' : 'bg-paper border border-stone hover:border-brass/60 hover:shadow-[0_18px_40px_-24px_rgba(16,25,21,0.45)]'}`}>
             <p class="text-xs uppercase tracking-[0.14em] h-4 text-brass">{p.recommended ? 'Recommended' : ''}</p>
-            <h3 class={`mt-2 text-3xl font-serif font-semibold ${p.recommended ? 'text-ivory' : 'text-slate'}`}>{p.name}</h3>
+            <h3 class={`mt-2 text-3xl font-serif font-semibold ${p.recommended ? 'text-ivory' : 'text-night'}`}>{p.name}</h3>
             <p class={`mt-2 font-serif italic leading-snug lg:min-h-[6.5rem] ${p.recommended ? 'text-ivory/85' : 'text-ink/85'}`}>{p.problem}</p>
 
             <div
@@ -297,7 +297,7 @@ const faqSchema = {
               data-standard={p.prices.standard}
               data-established={p.prices.established}
             >
-              <p class={`text-4xl font-serif font-semibold ${p.recommended ? 'text-ivory' : 'text-slate'} ${p.prices.small ? '' : 'hidden'}`} data-amount-row>
+              <p class={`text-4xl font-serif font-semibold ${p.recommended ? 'text-ivory' : 'text-night'} ${p.prices.small ? '' : 'hidden'}`} data-amount-row>
                 <span data-amount>{p.prices.small || p.prices.standard}</span><span class={`text-sm font-sans font-normal ${p.recommended ? 'text-ivory/60' : 'text-warm-grey'}`}>/mo</span>
               </p>
               <p class={`font-serif text-lg ${p.recommended ? 'text-ivory/80' : 'text-ink/80'} ${p.prices.small ? 'hidden' : ''}`} data-unavailable>For churches over $500K</p>
@@ -316,7 +316,7 @@ const faqSchema = {
             </a>
 
             <details class={`group mt-6 border-t pt-4 ${p.recommended ? 'border-ivory/15' : 'border-stone'}`}>
-              <summary class={`flex cursor-pointer list-none [&::-webkit-details-marker]:hidden items-center justify-between gap-3 text-sm font-medium ${p.recommended ? 'text-ivory' : 'text-slate'}`}>
+              <summary class={`flex cursor-pointer list-none [&::-webkit-details-marker]:hidden items-center justify-between gap-3 text-sm font-medium ${p.recommended ? 'text-ivory' : 'text-night'}`}>
                 What this looks like
                 <span class={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-lg leading-none transition-transform duration-300 group-open:rotate-45 ${p.recommended ? 'border-ivory/30 text-brass' : 'border-stone text-brass-ink'}`} aria-hidden="true">+</span>
               </summary>
@@ -355,9 +355,9 @@ const faqSchema = {
       </div>
 
       <p class="mt-10 text-ink/85 leading-relaxed max-w-[640px]">
-        <span class="font-medium text-slate">Coming to me for a website?</span> Most churches do. Every site I build comes with three months of Counsel, so you have someone with you through the build, the launch, and the weeks after it. The build fee is
+        <span class="font-medium text-night">Coming to me for a website?</span> Most churches do. Every site I build comes with three months of Counsel, so you have someone with you through the build, the launch, and the weeks after it. The build fee is
         <span
-          class="font-medium text-slate"
+          class="font-medium text-night"
           data-swap
           data-small={buildFee.small}
           data-standard={buildFee.standard}
@@ -374,12 +374,12 @@ const faqSchema = {
       <ol class="mt-8 grid gap-6 md:grid-cols-3">
         <li class="card card-lift p-7" data-reveal>
           <span class="font-serif italic text-brass-ink text-sm">01</span>
-          <h3 class="mt-2 text-xl font-serif font-semibold text-slate">Free Clarity Call</h3>
+          <h3 class="mt-2 text-xl font-serif font-semibold text-night">Free Clarity Call</h3>
           <p class="mt-2 text-ink/85 leading-relaxed">A 30 minute video call about where you are and what you're carrying. No pitch.</p>
         </li>
         <li class="card card-lift p-7" data-reveal>
           <span class="font-serif italic text-brass-ink text-sm">02</span>
-          <h3 class="mt-2 text-xl font-serif font-semibold text-slate">
+          <h3 class="mt-2 text-xl font-serif font-semibold text-night">
             Clarity Conversation
             <span
               class="ml-1 font-sans text-base text-brass-ink font-medium"
@@ -393,7 +393,7 @@ const faqSchema = {
         </li>
         <li class="card card-lift p-7" data-reveal>
           <span class="font-serif italic text-brass-ink text-sm">03</span>
-          <h3 class="mt-2 text-xl font-serif font-semibold text-slate">Choose a plan</h3>
+          <h3 class="mt-2 text-xl font-serif font-semibold text-night">Choose a plan</h3>
           <p class="mt-2 text-ink/85 leading-relaxed">Begin within 30 days and the full Conversation fee comes off your first month.</p>
         </li>
       </ol>
@@ -407,9 +407,9 @@ const faqSchema = {
       <div class="mt-8 max-w-[720px] divide-y divide-stone border-y border-stone">
         {questions.map(item => (
           <details class="group py-5">
-            <summary class="flex cursor-pointer list-none [&::-webkit-details-marker]:hidden items-center justify-between gap-4 text-lg font-serif text-slate">
+            <summary class="flex cursor-pointer list-none [&::-webkit-details-marker]:hidden items-center justify-between gap-4 text-lg font-serif text-night">
               {item.q}
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-stone text-brass-ink text-xl leading-none transition-all duration-300 group-open:rotate-45 group-open:bg-slate group-open:text-ivory group-open:border-slate">+</span>
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-stone text-brass-ink text-xl leading-none transition-all duration-300 group-open:rotate-45 group-open:bg-night group-open:text-ivory group-open:border-night">+</span>
             </summary>
             <p class="mt-3 text-ink/85 leading-relaxed" set:html={item.a} />
           </details>
@@ -431,8 +431,8 @@ const faqSchema = {
   /* Dots read as buttons: they lift on hover and fill in when their step is showing. */
   [data-timeline].tl-live li:not(.is-active) .tl-step:hover .tl-dot { transform: scale(1.12); background: #F7F3ED; box-shadow: 0 0 0 6px rgba(176, 141, 87, 0.18); }
   [data-timeline].tl-live .tl-step:hover .tl-title { color: #8A6A3B; }
-  [data-timeline].tl-live li.is-active .tl-dot { background: #2B4C6F; border-color: #2B4C6F; color: #F7F3ED; box-shadow: 0 0 0 6px rgba(43, 76, 111, 0.12); }
-  [data-timeline].tl-live li.is-active .tl-title { color: #2B4C6F; }
+  [data-timeline].tl-live li.is-active .tl-dot { background: #101915; border-color: #101915; color: #F7F3ED; box-shadow: 0 0 0 6px rgba(16,25,21, 0.12); }
+  [data-timeline].tl-live li.is-active .tl-title { color: #101915; }
 
   /* Phones and tablets: one step open at a time, tap to switch. */
   [data-timeline].tl-live li:not(.is-active) .tl-body { display: none; }
@@ -478,7 +478,7 @@ const faqSchema = {
     { key: 'established', label: 'Established church rate' },
   ];
   const options = Array.from(document.querySelectorAll<HTMLButtonElement>('.band-option'));
-  const selected = ['bg-slate', 'text-ivory'];
+  const selected = ['bg-night', 'text-ivory'];
   const unselected = ['text-ink/85', 'hover:bg-ivory'];
 
   function render(index: number) {
