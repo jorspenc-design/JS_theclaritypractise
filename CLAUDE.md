@@ -105,7 +105,7 @@ Never move, rename, or restructure this folder — it's under active development
 - **Fonts:** self-hosted through `@fontsource-variable/fraunces` and `@fontsource-variable/inter`, imported in
   `Layout.astro`, with the two first-screen files preloaded. No Google Fonts request, so the CSP allows fonts from 'self' only.
 - **Structured data:** `Layout.astro` emits Person, ProfessionalService, and WebSite JSON-LD on every page.
-  Add new profiles (LinkedIn, Instagram) to `sameAs` there. Essays get their own Article JSON-LD.
+  Add any new public profile to `sameAs` there. Essays get their own Article JSON-LD.
 - **Sitemap, robots, llms:** `@astrojs/sitemap` (pinned ~3.2 for Astro 4), `public/robots.txt`, `public/llms.txt`.
   Update `llms.txt` when pages, prices, or offers change.
 - **IndexNow:** key file in `public/`; `netlify/plugins/indexnow` pings after each production deploy.

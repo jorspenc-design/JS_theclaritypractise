@@ -33,7 +33,7 @@ const fullTitle = title === 'Home' ? 'AI and Systems Consulting for Churches · 
 
 // Sitewide structured data: tells search engines and AI tools who Joshua is,
 // what The Clarity Practice does, and which other profiles are the same person.
-// Add LinkedIn and Instagram profile URLs to sameAs when they are ready.
+// Add any new public profile to sameAs.
 const site = 'https://joshuaspence.co';
 const siteSchema = {
   '@context': 'https://schema.org',
@@ -50,7 +50,12 @@ const siteSchema = {
       worksFor: { '@id': `${site}/#practice` },
       homeLocation: { '@type': 'Place', name: 'Lexington, Kentucky' },
       knowsAbout: ['AI for churches', 'church operations', 'ministry systems', 'nonprofit operations', 'church AI policy', 'Christian theology and technology'],
-      sameAs: ['https://joshuaspence.org', 'https://joshuarossspence.substack.com'],
+      sameAs: [
+        'https://joshuaspence.org',
+        'https://joshuarossspence.substack.com',
+        'https://www.linkedin.com/in/joshuarspence/',
+        'https://www.instagram.com/joshuarossspence/',
+      ],
     },
     {
       '@type': 'ProfessionalService',
