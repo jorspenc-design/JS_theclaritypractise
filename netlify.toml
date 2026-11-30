@@ -1,0 +1,7 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Pings IndexNow after each production deploy (see netlify/plugins/indexnow).
+[[plugins]]
+  package = "./netlify/plugins/indexnow"

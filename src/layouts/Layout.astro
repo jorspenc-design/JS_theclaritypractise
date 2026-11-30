@@ -2,6 +2,12 @@
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import GuideTab from '../components/GuideTab.astro';
+// Fonts are self-hosted (no Google Fonts request) so text paints sooner.
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/fraunces/opsz-italic.css';
+import '@fontsource-variable/inter/wght.css';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
 import '../styles/global.css';
 
 interface Props {
@@ -23,7 +29,56 @@ const {
 const showGuidePrompt = !hideGuidePrompt && !minimalNav;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const fullTitle = title === 'Home' ? 'The Clarity Practice · Joshua Spence' : `${title} · The Clarity Practice`;
+const fullTitle = title === 'Home' ? 'AI and Systems Consulting for Churches · Joshua Spence' : `${title} · The Clarity Practice`;
+
+// Sitewide structured data: tells search engines and AI tools who Joshua is,
+// what The Clarity Practice does, and which other profiles are the same person.
+// Add LinkedIn and Instagram profile URLs to sameAs when they are ready.
+const site = 'https://joshuaspence.co';
+const siteSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${site}/#joshua`,
+      name: 'Joshua Spence',
+      alternateName: 'Joshua R. Spence',
+      jobTitle: 'Founder, The Clarity Practice',
+      description: 'Pastor, strategist, and operator who helps churches and Christian nonprofits build simple systems and use AI wisely.',
+      url: `${site}/about/`,
+      image: `${site}/images/js-portrait.webp`,
+      worksFor: { '@id': `${site}/#practice` },
+      homeLocation: { '@type': 'Place', name: 'Lexington, Kentucky' },
+      knowsAbout: ['AI for churches', 'church operations', 'ministry systems', 'nonprofit operations', 'church AI policy', 'Christian theology and technology'],
+      sameAs: ['https://joshuaspence.org', 'https://joshuarossspence.substack.com'],
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${site}/#practice`,
+      name: 'The Clarity Practice',
+      alternateName: 'Joshua Spence, AI and Systems Strategy',
+      slogan: 'A human approach to systems and AI',
+      description: 'AI and systems consulting for churches and Christian nonprofits. Monthly plans, published prices, and a free 30 minute Clarity Call to start.',
+      url: `${site}/`,
+      logo: `${site}/favicon.svg`,
+      image: `${site}/og-image.png`,
+      founder: { '@id': `${site}/#joshua` },
+      address: { '@type': 'PostalAddress', addressLocality: 'Lexington', addressRegion: 'KY', addressCountry: 'US' },
+      areaServed: { '@type': 'Country', name: 'United States' },
+      priceRange: '$600 to $5,000 per month',
+      knowsAbout: ['AI for churches', 'church operations', 'ministry systems', 'church AI policy'],
+      potentialAction: { '@type': 'ReserveAction', name: 'Book a free Clarity Call', target: `${site}/book/` },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site}/#website`,
+      name: 'The Clarity Practice',
+      url: `${site}/`,
+      publisher: { '@id': `${site}/#practice` },
+      inLanguage: 'en-US',
+    },
+  ],
+};
 const ogImage = new URL('/og-image.png', Astro.site);
 ---
 
@@ -50,15 +105,12 @@ const ogImage = new URL('/og-image.png', Astro.site);
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Fonts: Fraunces (headlines) and Inter (body), per the brand guide -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Fonts: Fraunces (headlines) and Inter (body), self-hosted. Preload the two the first screen needs. -->
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
 
     <title>{fullTitle}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(siteSchema)} />
   </head>
 
   <body>

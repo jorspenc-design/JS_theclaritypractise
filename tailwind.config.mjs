@@ -23,8 +23,8 @@ export default {
         olive:       '#3A3D2E', // footer and deep backgrounds
       },
       fontFamily: {
-        serif: ['Fraunces', 'Georgia', 'serif'],
-        sans:  ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['Fraunces Variable', 'Fraunces', 'Georgia', 'serif'],
+        sans:  ['Inter Variable', 'Inter', 'system-ui', 'sans-serif'],
       },
       maxWidth: {
         prose: '680px',

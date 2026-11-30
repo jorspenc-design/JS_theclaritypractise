@@ -3,12 +3,31 @@ import ImageBand from '../../components/ImageBand.astro';
 import Layout from '../../layouts/Layout.astro';
 import ArchLine from '../../components/ArchLine.astro';
 import CtaBand from '../../components/CtaBand.astro';
+
+// Article data so search engines and AI tools credit the essay to Joshua.
+// datePublished is the date the essay was added to this site; change it if it first ran elsewhere.
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'The Roman Road',
+  alternativeHeadline: 'On AI, the church, and the infrastructure of mission',
+  description: 'AI is the next road. A reflection on providence, infrastructure, and the call of the church in the age of artificial intelligence.',
+  author: { '@id': 'https://joshuaspence.co/#joshua' },
+  publisher: { '@id': 'https://joshuaspence.co/#practice' },
+  image: 'https://joshuaspence.co/images/roman-aqueduct.webp',
+  mainEntityOfPage: 'https://joshuaspence.co/essays/the-roman-road/',
+  datePublished: '2026-06-04',
+  inLanguage: 'en-US',
+  about: ['artificial intelligence', 'the church', 'providence', 'technology and theology'],
+};
 ---
 
 <Layout
   title="The Roman Road"
   description="AI is the next road. A reflection on providence, infrastructure, and the call of the church in the age of artificial intelligence."
 >
+
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
 
   <!-- ESSAY HEADER -->
   <section class="relative overflow-hidden bg-gradient-to-b from-ivory to-[#F1EBE1] border-b border-stone/70">
@@ -27,7 +46,7 @@ import CtaBand from '../../components/CtaBand.astro';
     </div>
   </section>
 
-  <ImageBand src="/images/roman-aqueduct.jpg" position="center 55%" overlay="none" height="md" />
+  <ImageBand src="/images/roman-aqueduct.webp" position="center 55%" overlay="none" height="md" eager />
 
   <!-- ── ESSAY BODY ────────────────────────────────────────────────── -->
   <section class="bg-paper py-16 md:py-20">
@@ -181,7 +200,7 @@ import CtaBand from '../../components/CtaBand.astro';
   }
 
   .essay-body > p:first-of-type::first-letter {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: 'Fraunces Variable', 'Fraunces', Georgia, serif;
     font-weight: 600;
     float: left;
     font-size: 4.2em;
@@ -195,7 +214,7 @@ import CtaBand from '../../components/CtaBand.astro';
   }
 
   .essay-body h2 {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: 'Fraunces Variable', 'Fraunces', Georgia, serif;
     font-size: 1.75rem;
     font-weight: 600;
     color: #101915;
@@ -207,7 +226,7 @@ import CtaBand from '../../components/CtaBand.astro';
   }
 
   .essay-body em {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: 'Fraunces Variable', 'Fraunces', Georgia, serif;
     font-style: italic;
     color: #101915;
   }

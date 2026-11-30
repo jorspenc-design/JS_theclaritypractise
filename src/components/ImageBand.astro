@@ -14,11 +14,16 @@ interface Props {
   eyebrow?: string;
   quote?: string;
   attribution?: string;
+  /** Load right away (use when the band sits near the top of the page) */
+  eager?: boolean;
 }
 const {
   src, alt = '', position = 'center', overlay = 'slate', height = 'md',
-  eyebrow, quote, attribution,
+  eyebrow, quote, attribution, eager = false,
 } = Astro.props;
+
+// Every photo ships as name.webp (1600w) plus name-800.webp for phones.
+const srcset = src.endsWith('.webp') ? `${src.replace(/\.webp$/, '-800.webp')} 800w, ${src} 1600w` : undefined;
 
 const h = { sm: 'min-h-[260px] md:min-h-[320px]', md: 'min-h-[380px] md:min-h-[460px]', lg: 'min-h-[460px] md:min-h-[560px]' }[height];
 const shade = {
@@ -32,8 +37,13 @@ const shade = {
 <section class={`on-dark relative overflow-hidden flex items-end ${h}`}>
   <img
     src={src}
+    srcset={srcset}
+    sizes="100vw"
+    width="1600"
+    height="1066"
     alt={alt}
-    loading="lazy"
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
     decoding="async"
     class="absolute inset-0 h-full w-full object-cover scale-[1.04] transition-transform duration-[2500ms] ease-out band-img"
     style={`object-position:${position};`}
