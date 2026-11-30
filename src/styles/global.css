@@ -4,7 +4,9 @@
 
 /* Brand tokens, mirrored from tailwind.config.mjs (Visual Identity Guide v2) */
 :root {
-  --color-slate:     #2B4C6F;
+  --color-slate:     #101915; /* Night Pine (v3.2); name kept for existing code */
+  --color-pine:      #101915;
+  --color-pine-deep: #2F4A3A;
   --color-charcoal:  #2B2B2B;
   --color-ivory:     #F7F3ED;
   --color-paper:     #FBF9F5;
@@ -43,10 +45,10 @@
 }
 
 @layer components {
-  /* Buttons: Deep Slate is the primary action color */
+  /* Buttons: Night Pine is the primary action color */
   .btn-primary {
     @apply inline-flex items-center gap-2 px-6 py-3 bg-slate text-ivory font-sans font-medium text-[15px] rounded-md
-           transition-all duration-200 hover:bg-slate-deep hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-12px_rgba(43,76,111,0.6)];
+           transition-all duration-200 hover:bg-slate-deep hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-12px_rgba(16,25,21,0.6)];
   }
   .btn-primary-lg {
     @apply btn-primary px-8 py-4 text-base;
@@ -93,7 +95,7 @@
     @apply bg-paper border border-stone/80 rounded-xl transition-all duration-300;
   }
   .card-lift:hover {
-    @apply -translate-y-1 border-brass/60 shadow-[0_18px_40px_-24px_rgba(43,76,111,0.45)];
+    @apply -translate-y-1 border-brass/60 shadow-[0_18px_40px_-24px_rgba(16,25,21,0.45)];
   }
 
   .brass-rule { @apply block h-px w-14 bg-brass; }

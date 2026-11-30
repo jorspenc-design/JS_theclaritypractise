@@ -23,7 +23,7 @@ npm run preview    # serve the built dist/
 
 ## Brand
 
-The site follows the Joshua Spence Visual Identity Guide (v2, October 2026).
+The site follows the Joshua Spence Visual Identity Guide (v3.2). Light mode for this site.
 
 - **Logo:** the keystone arch. Use `src/components/Logo.astro` (arch + "Joshua Spence" wordmark)
   or `ArchMark.astro` (mark alone). Never redraw the arch, recolor the keystone (always brass),
@@ -35,11 +35,14 @@ The site follows the Joshua Spence Visual Identity Guide (v2, October 2026).
 
 ## Design tokens
 
+Deep Slate (#2B4C6F) and all blue are retired as of v3.2. The `slate` class names remain but now hold Night Pine.
+
 Defined in `tailwind.config.mjs` and mirrored as CSS variables in `src/styles/global.css`.
 
 | Token        | Value     | Purpose                                         |
 |--------------|-----------|-------------------------------------------------|
-| `slate`      | #2B4C6F   | Deep Slate: headlines, primary buttons, the arch |
+| `slate` / `pine` | #101915 | Night Pine: headlines, primary buttons, links, the arch |
+| `slate-deep` / `pine-deep` | #2F4A3A | Deep Pine: hover, second dark band (two dark bands never touch) |
 | `charcoal`/`ink` | #2B2B2B | Body text                                     |
 | `ivory`      | #F7F3ED   | Default background (never pure white)           |
 | `paper`      | #FBF9F5   | Lifted surfaces and cards                       |
@@ -53,7 +56,7 @@ Defined in `tailwind.config.mjs` and mirrored as CSS variables in `src/styles/gl
 ## Components
 
 - `PageHeader.astro`: eyebrow, headline with optional italic accent, lede, faint arch watermark
-- `CtaBand.astro`: Deep Slate closing call to action with arch watermark
+- `CtaBand.astro`: Night Pine closing call to action with arch watermark
 - `ArchLine.astro`: outline arch for decoration (`draw` animates it on scroll)
 - Add `data-reveal` to any element to fade it in on scroll. Content stays visible without JavaScript.
 

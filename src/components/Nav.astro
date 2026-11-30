@@ -93,7 +93,7 @@ const path = Astro.url.pathname;
   const onScroll = () => {
     const scrolled = window.scrollY > 8;
     header?.classList.toggle('border-stone', scrolled);
-    header?.classList.toggle('shadow-[0_6px_20px_-16px_rgba(43,76,111,0.5)]', scrolled);
+    header?.classList.toggle('shadow-[0_6px_20px_-16px_rgba(16,25,21,0.5)]', scrolled);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();

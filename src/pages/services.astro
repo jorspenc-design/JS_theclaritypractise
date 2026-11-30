@@ -203,7 +203,7 @@ const faqSchema = {
         </div>
 
         <!-- Detail panel: sits in the open space top right on large screens once JavaScript runs -->
-        <div class="tl-panel self-start min-h-[250px] rounded-xl border-l-2 border-brass bg-ivory px-6 py-5 shadow-[0_18px_40px_-28px_rgba(43,76,111,0.5)]" aria-live="polite">
+        <div class="tl-panel self-start min-h-[250px] rounded-xl border-l-2 border-brass bg-ivory px-6 py-5 shadow-[0_18px_40px_-28px_rgba(16,25,21,0.5)]" aria-live="polite">
           <p class="text-xs uppercase tracking-[0.14em] font-medium text-brass-ink" data-tl-when>{timeline[0].when}</p>
           <p class="mt-2 text-xl font-serif font-semibold text-slate" data-tl-title>{timeline[0].title}</p>
           <p class="mt-2 text-ink/85 leading-relaxed" data-tl-body>{timeline[0].body}</p>
@@ -285,7 +285,7 @@ const faqSchema = {
       <!-- Plan cards -->
       <div class="mt-8 grid gap-6 lg:grid-cols-3 items-start">
         {plans.map(p => (
-          <div data-reveal class={`relative flex flex-col rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 ${p.recommended ? 'bg-slate text-ivory shadow-[0_24px_50px_-28px_rgba(43,76,111,0.9)] on-dark' : 'bg-paper border border-stone hover:border-brass/60 hover:shadow-[0_18px_40px_-24px_rgba(43,76,111,0.45)]'}`}>
+          <div data-reveal class={`relative flex flex-col rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 ${p.recommended ? 'bg-slate text-ivory shadow-[0_24px_50px_-28px_rgba(16,25,21,0.9)] on-dark' : 'bg-paper border border-stone hover:border-brass/60 hover:shadow-[0_18px_40px_-24px_rgba(16,25,21,0.45)]'}`}>
             <p class="text-xs uppercase tracking-[0.14em] h-4 text-brass">{p.recommended ? 'Recommended' : ''}</p>
             <h3 class={`mt-2 text-3xl font-serif font-semibold ${p.recommended ? 'text-ivory' : 'text-slate'}`}>{p.name}</h3>
             <p class={`mt-2 font-serif italic leading-snug lg:min-h-[6.5rem] ${p.recommended ? 'text-ivory/85' : 'text-ink/85'}`}>{p.problem}</p>
@@ -431,8 +431,8 @@ const faqSchema = {
   /* Dots read as buttons: they lift on hover and fill in when their step is showing. */
   [data-timeline].tl-live li:not(.is-active) .tl-step:hover .tl-dot { transform: scale(1.12); background: #F7F3ED; box-shadow: 0 0 0 6px rgba(176, 141, 87, 0.18); }
   [data-timeline].tl-live .tl-step:hover .tl-title { color: #8A6A3B; }
-  [data-timeline].tl-live li.is-active .tl-dot { background: #2B4C6F; border-color: #2B4C6F; color: #F7F3ED; box-shadow: 0 0 0 6px rgba(43, 76, 111, 0.12); }
-  [data-timeline].tl-live li.is-active .tl-title { color: #2B4C6F; }
+  [data-timeline].tl-live li.is-active .tl-dot { background: #101915; border-color: #101915; color: #F7F3ED; box-shadow: 0 0 0 6px rgba(16, 25, 21, 0.12); }
+  [data-timeline].tl-live li.is-active .tl-title { color: #101915; }
 
   /* Phones and tablets: one step open at a time, tap to switch. */
   [data-timeline].tl-live li:not(.is-active) .tl-body { display: none; }
