@@ -96,3 +96,18 @@ Adding any new outside service (analytics, forms, video) means adding its domain
 This site and joshuaspence.com share design tokens and type scale.
 Footer has a "From the desk of Joshua Spence ↗" link to joshuaspence.com.
 Never move, rename, or restructure this folder — it's under active development.
+
+## Speed and findability conventions (Nov 2026)
+
+- **Images:** every photo ships as `public/images/name.webp` (max 1600w) plus `name-800.webp` for phones.
+  Use the `.webp` path; `ImageBand` builds the srcset automatically. Add `eager` to an ImageBand near the top
+  of a page. Give every `<img>` a width and height. Originals (.jpg/.png) stay in the folder as sources.
+- **Fonts:** self-hosted through `@fontsource-variable/fraunces` and `@fontsource-variable/inter`, imported in
+  `Layout.astro`, with the two first-screen files preloaded. No Google Fonts request, so the CSP allows fonts from 'self' only.
+- **Structured data:** `Layout.astro` emits Person, ProfessionalService, and WebSite JSON-LD on every page.
+  Add new profiles (LinkedIn, Instagram) to `sameAs` there. Essays get their own Article JSON-LD.
+- **Sitemap, robots, llms:** `@astrojs/sitemap` (pinned ~3.2 for Astro 4), `public/robots.txt`, `public/llms.txt`.
+  Update `llms.txt` when pages, prices, or offers change.
+- **IndexNow:** key file in `public/`; `netlify/plugins/indexnow` pings after each production deploy.
+- **Contrast:** small brass text never sits on dark backgrounds; use Parchment (#EFE7D8). The brass "Clarity"
+  in the footer sub-mark is a logo and stays brass.
