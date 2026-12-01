@@ -6,7 +6,7 @@ export default defineConfig({
   integrations: [
     tailwind(),
     // Sitemap for search engines and AI crawlers. The guide thank-you page is left out.
-    sitemap({ filter: (page) => !page.includes('/guide/thanks') }),
+    sitemap({ filter: (page) => !page.includes('/guide/thanks'), lastmod: new Date() }),
   ],
   site: 'https://joshuaspence.co',
 });

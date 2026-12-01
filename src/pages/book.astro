@@ -2,8 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 
+const CALENDLY_PAGE_URL = 'https://calendly.com/joshuaspence-joshuaspence/30min';
+const CALENDLY_EMBED_URL = `${CALENDLY_PAGE_URL}?hide_landing_page_details=1&hide_gdpr_banner=1&primary_color=101915&text_color=2b2b2b`;
+
 const steps = [
-  { n: '1', title: 'Pick a time.',            body: 'Use the calendar below to find a slot that works for you.' },
+  { n: '1', title: 'Pick a time.',            body: 'Tap “Pick a time” below to find a slot that works for you.' },
   { n: '2', title: 'Share a little context.', body: 'A few quick questions so I come prepared.' },
   { n: '3', title: 'We talk.',                body: 'Thirty minutes on video. By the end, you’ll know whether this is the right next step.' },
 ];
@@ -54,11 +57,29 @@ const notes = [
   <section class="bg-paper py-14 md:py-16">
     <div class="max-w-4xl mx-auto px-6">
       <div class="card overflow-hidden p-2 md:p-3">
+        <!--
+          The calendar loads only when someone taps "Pick a time", so Calendly's
+          script and cookies stay off the page until they're wanted. Without
+          JavaScript the button is a plain link to the same Calendly page.
+        -->
         <div
-          class="calendly-inline-widget rounded-lg overflow-hidden"
-          data-url="https://calendly.com/joshuaspence-joshuaspence/30min?hide_landing_page_details=1&hide_gdpr_banner=1&primary_color=101915&text_color=2b2b2b"
-          style="min-width:300px;height:700px;"
-        ></div>
+          id="booking-calendar"
+          class="rounded-lg overflow-hidden flex flex-col items-center justify-center text-center px-6 py-16 md:py-20"
+          data-calendly-url={CALENDLY_EMBED_URL}
+          style="min-width:300px;"
+        >
+          <p class="font-serif font-semibold text-2xl text-slate">Ready when you are.</p>
+          <p class="mt-3 max-w-md leading-relaxed text-ink/80">
+            Tap below to open my calendar and choose a time that works for you.
+          </p>
+          <a
+            id="booking-open"
+            href={CALENDLY_PAGE_URL}
+            class="btn-primary mt-8"
+            rel="noopener"
+          >Pick a time</a>
+          <p id="booking-status" class="mt-4 text-[15px] text-warm-grey" aria-live="polite"></p>
+        </div>
       </div>
       <p class="mt-6 text-[15px] text-warm-grey text-center">
         Prefer to email first? Reach out at
@@ -84,5 +105,39 @@ const notes = [
 
 </Layout>
 
-<!-- Calendly booking widget -->
-<script is:inline src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<!-- Calendly loads on tap only (see #booking-calendar above). -->
+<script>
+  const box = document.getElementById('booking-calendar');
+  const button = document.getElementById('booking-open');
+  const status = document.getElementById('booking-status');
+
+  function showCalendar() {
+    if (!box || box.dataset.loaded) return;
+    const url = box.dataset.calendlyUrl;
+    box.dataset.loaded = 'loading';
+    if (status) status.textContent = 'Loading the calendar…';
+
+    const script = document.createElement('script');
+    script.src = 'https://assets.calendly.com/assets/external/widget.js';
+    script.async = true;
+    script.onload = () => {
+      const Calendly = (window as any).Calendly;
+      if (!Calendly) { window.location.href = button?.getAttribute('href') || url; return; }
+      box.innerHTML = '';
+      box.className = 'rounded-lg overflow-hidden';
+      box.style.height = '700px';
+      Calendly.initInlineWidget({ url, parentElement: box });
+      box.dataset.loaded = 'done';
+    };
+    script.onerror = () => {
+      // If the calendar can't load here, send them to the Calendly page instead.
+      window.location.href = button?.getAttribute('href') || url;
+    };
+    document.head.appendChild(script);
+  }
+
+  button?.addEventListener('click', (event) => {
+    event.preventDefault();
+    showCalendar();
+  });
+</script>

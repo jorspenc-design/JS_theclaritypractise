@@ -24,6 +24,7 @@ const articleSchema = {
 
 <Layout
   title="The Roman Road"
+  ogType="article"
   description="AI is the next road. A reflection on providence, infrastructure, and the call of the church in the age of artificial intelligence."
 >
 
@@ -178,12 +179,23 @@ const articleSchema = {
 
         <p class="font-serif italic text-2xl leading-snug text-slate">Carry the message of Jesus as far and as fast as you can, with the tools you have been given, until he comes back.</p>
 
+        <!-- About the author -->
+        <aside class="author-box mt-14 pt-8 border-t border-stone flex gap-5 items-start" aria-label="About the author">
+          <img src="/images/js-portrait.webp" alt="Joshua Spence" width="72" height="72" loading="lazy" class="w-[72px] h-[72px] rounded-full object-cover flex-shrink-0" />
+          <div>
+            <p class="text-xs uppercase tracking-[0.14em] text-warm-grey font-medium">About the author</p>
+            <p class="mt-2 font-serif font-semibold text-lg text-slate">Joshua Spence</p>
+            <p class="mt-1 text-[15px] leading-relaxed text-ink/80">Pastor, strategist, and operator who helps churches and Christian nonprofits build simple systems and use AI wisely. Founder of The Clarity Practice, based in Lexington, Kentucky.</p>
+            <a href="/about/" class="btn-ghost mt-3">More about Joshua <span class="btn-arrow">→</span></a>
+          </div>
+        </aside>
+
       </div>
     </div>
   </section>
 
   <CtaBand title="If this resonates," accent="let’s talk." body="The Clarity Practice exists to help pastors and ministry leaders think through exactly these questions, and then build systems that reflect the answers.">
-    <a href="/how-we-work" class="btn-outline-light">See how I work <span class="btn-arrow">→</span></a>
+    <a href="/how-we-work/" class="btn-outline-light">See how I work <span class="btn-arrow">→</span></a>
   </CtaBand>
 
 </Layout>
@@ -223,6 +235,10 @@ const articleSchema = {
     margin-bottom: 1.2rem;
     padding-top: 2rem;
     border-top: 1px solid #D9D2C5;
+  }
+
+  .essay-body .author-box p {
+    margin-bottom: 0;
   }
 
   .essay-body em {

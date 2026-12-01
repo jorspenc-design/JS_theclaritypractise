@@ -41,6 +41,9 @@ const topics = [
     bestFor:     'Church staff trainings, denominational training events',
   },
 ];
+
+// Past venues stay hidden until the first one is listed.
+const showPastVenues = false;
 ---
 
 <Layout
@@ -117,7 +120,8 @@ const topics = [
     </div>
   </section>
 
-  <!-- ── PAST VENUES ───────────────────────────────────────────────── -->
+  <!-- ── PAST VENUES (hidden until there is at least one; set showPastVenues to true) ── -->
+  {showPastVenues && (
   <section class="bg-paper py-16 border-t border-stone">
     <div class="max-w-6xl mx-auto px-6">
       <div class="prose-cap">
@@ -128,6 +132,7 @@ const topics = [
       </div>
     </div>
   </section>
+  )}
 
   <!-- ── INVESTMENT ────────────────────────────────────────────────── -->
   <section class="bg-ivory py-16 border-t border-stone">
@@ -142,7 +147,7 @@ const topics = [
   </section>
 
   <CtaBand title="Bring this to" accent="your gathering." body="Tell me about your event, including the date, audience, format, and budget, and I’ll let you know if we would be a good fit." cta="Inquire about speaking" href="mailto:joshuaspence@joshuaspence.org?subject=Speaking%20inquiry">
-    <a href="/book" class="btn-outline-light">Or book a Clarity Call <span class="btn-arrow">→</span></a>
+    <a href="/book/" class="btn-outline-light">Or book a Clarity Call <span class="btn-arrow">→</span></a>
   </CtaBand>
 
 </Layout>

@@ -78,7 +78,7 @@ const field = dark
       const email = form.querySelector<HTMLInputElement>('input[name="email_address"]');
       const trap = form.querySelector<HTMLInputElement>('input[name="company"]');
       // A filled honeypot means a bot. Act as if it worked and send nothing.
-      if (trap && trap.value) { window.location.href = '/guide/thanks'; return; }
+      if (trap && trap.value) { window.location.href = '/guide/thanks/'; return; }
       if (email && !email.checkValidity()) {
         showError('Please enter a valid email address.');
         email.focus();
@@ -97,7 +97,7 @@ const field = dark
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.status === 'success') {
           try { localStorage.setItem(SIGNED_UP, '1'); } catch {}
-          window.location.href = '/guide/thanks';
+          window.location.href = '/guide/thanks/';
           return;
         }
         // Kit wants a quick human check first. Send the visitor there; Kit

@@ -7,10 +7,10 @@ interface Props {
 const { minimal = false } = Astro.props;
 
 const navLinks = [
-  { href: '/how-we-work', label: 'How we work' },
-  { href: '/services',    label: 'Services' },
-  { href: '/about',       label: 'About' },
-  { href: '/speaking',    label: 'Speaking' },
+  { href: '/how-we-work/', label: 'How we work' },
+  { href: '/services/',    label: 'Services' },
+  { href: '/about/',       label: 'About' },
+  { href: '/speaking/',    label: 'Speaking' },
 ];
 
 const path = Astro.url.pathname;
@@ -38,7 +38,7 @@ const path = Astro.url.pathname;
               </a>
             );
           })}
-          <a href="/book" class="btn-primary !py-2.5 !px-5">
+          <a href="/book/" class="btn-primary !py-2.5 !px-5">
             Book a Clarity Call
           </a>
         </div>
@@ -67,7 +67,7 @@ const path = Astro.url.pathname;
         {navLinks.map(link => (
           <a href={link.href} class="font-serif text-2xl text-slate py-2">{link.label}</a>
         ))}
-        <a href="/book" class="btn-primary self-start mt-4">Book a Clarity Call</a>
+        <a href="/book/" class="btn-primary self-start mt-4">Book a Clarity Call</a>
       </div>
     </div>
   )}
