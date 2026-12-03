@@ -1,4 +1,10 @@
-# The Clarity Practice
+import { getPublishedArticles } from '../lib/articles';
+
+// llms.txt is built at deploy time so every published article is listed for AI tools
+// without anyone editing this file. Update the fixed text here when pages, prices, or offers change.
+const site = 'https://joshuaspence.co';
+
+const intro = `# The Clarity Practice
 
 > The Clarity Practice is the consulting work of Joshua Spence, based in Lexington, Kentucky. He helps pastors, churches, and small Christian nonprofits build simple systems and use AI wisely, so their time and money go further and more of their mission gets done. Tagline: A human approach to systems and AI.
 
@@ -13,14 +19,25 @@ Every engagement starts with a free 30 minute Clarity Call. Monthly plans are Co
 - [Services and pricing](https://joshuaspence.co/services/): monthly plans, published prices, and common questions
 - [About](https://joshuaspence.co/about/): Joshua Spence's background and convictions
 - [Speaking](https://joshuaspence.co/speaking/): talks for conferences, denominations, retreats, and church teams on AI and ministry systems
-- [Book a Clarity Call](https://joshuaspence.co/book/): schedule the free 30 minute call
+- [Book a Clarity Call](https://joshuaspence.co/book/): schedule the free 30 minute call`;
 
-## Resources
-
-- [A Pastor's Guide to AI](https://joshuaspence.co/guide/): free field guide with a self-check, a 30-day plan, and five prompts to copy
+const resources = `- [A Pastor's Guide to AI](https://joshuaspence.co/guide/): free field guide with a self-check, a 30-day plan, and five prompts to copy
 - [The Roman Road](https://joshuaspence.co/essays/the-roman-road/): founding essay on AI, providence, and the church's calling
+- [Articles](https://joshuaspence.co/articles/): all writing for pastors on AI and church systems
+- [RSS feed](https://joshuaspence.co/rss.xml): new articles as they publish`;
 
-## Contact
+const contact = `## Contact
 
 - Email: joshua@joshuaspence.org
-- Writing and teaching: https://joshuaspence.org
+- Writing and teaching: https://joshuaspence.org`;
+
+export async function GET() {
+  const articles = await getPublishedArticles();
+  const list = articles
+    .map((a) => `- [${a.data.title}](${site}/articles/${a.slug}/): ${a.data.description}`)
+    .join('\n');
+  const body = [intro, '## Resources\n\n' + resources, articles.length ? '## Articles\n\n' + list : '', contact]
+    .filter(Boolean)
+    .join('\n\n') + '\n';
+  return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+}

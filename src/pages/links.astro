@@ -1,0 +1,40 @@
+---
+// The link in the Instagram bio points here. The newest article is always first,
+// so every social post can say "link in bio" and land people on the right piece.
+import Layout from '../layouts/Layout.astro';
+import ArchMark from '../components/ArchMark.astro';
+import { getPublishedArticles } from '../lib/articles';
+
+const [latest, ...older] = await getPublishedArticles();
+---
+
+<Layout title="Links" description="The newest article, the free guide, and a free Clarity Call with Joshua Spence." noindex hideGuidePrompt>
+  <section class="bg-ivory min-h-[80vh] py-16">
+    <div class="max-w-md mx-auto px-6 text-center">
+      <ArchMark class="mx-auto w-10" />
+      <h1 class="mt-4 font-serif text-3xl font-semibold text-slate">Joshua Spence</h1>
+      <p class="mt-2 text-warm-grey">A human approach to systems and AI</p>
+
+      <div class="mt-10 flex flex-col gap-4 text-left">
+        {latest && (
+          <a href={`/articles/${latest.slug}/`} class="block rounded-lg bg-slate p-6 text-ivory hover:bg-slate-deep transition-colors">
+            <span class="text-xs uppercase tracking-[0.14em] font-medium text-[#EFE7D8]">New article</span>
+            <span class="mt-2 block font-serif text-xl font-semibold leading-snug">{latest.data.title}</span>
+          </a>
+        )}
+        <a href="/guide/" class="block rounded-lg border border-stone bg-paper p-5 hover:border-brass transition-colors">
+          <span class="font-medium text-slate">Free guide: A Pastor's Guide to AI</span>
+        </a>
+        <a href="/book/" class="block rounded-lg border border-stone bg-paper p-5 hover:border-brass transition-colors">
+          <span class="font-medium text-slate">Book a free 30 minute Clarity Call</span>
+        </a>
+        {older.slice(0, 3).map((a) => (
+          <a href={`/articles/${a.slug}/`} class="block rounded-lg border border-stone bg-paper p-5 hover:border-brass transition-colors">
+            <span class="text-ink/85">{a.data.title}</span>
+          </a>
+        ))}
+        <a href="/articles/" class="block text-center text-sm text-warm-grey underline decoration-brass underline-offset-4 mt-2">All articles</a>
+      </div>
+    </div>
+  </section>
+</Layout>

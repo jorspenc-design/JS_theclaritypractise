@@ -1,0 +1,128 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ImageBand from '../../components/ImageBand.astro';
+import ArchLine from '../../components/ArchLine.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import GuideForm from '../../components/GuideForm.astro';
+import { getPublishedArticles, formatDate } from '../../lib/articles';
+
+export async function getStaticPaths() {
+  const articles = await getPublishedArticles();
+  return articles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const { data } = article;
+const { Content } = await article.render();
+const site = 'https://joshuaspence.co';
+const url = `${site}/articles/${article.slug}/`;
+const words = article.body.split(/\s+/).filter(Boolean).length;
+const minutes = Math.max(1, Math.round(words / 230));
+
+// Article data so search engines and AI tools know who wrote this, when, and what it rests on.
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      headline: data.title,
+      description: data.description,
+      abstract: data.excerpt,
+      author: { '@id': `${site}/#joshua` },
+      publisher: { '@id': `${site}/#practice` },
+      mainEntityOfPage: url,
+      url,
+      datePublished: data.pubDate.toISOString().slice(0, 10),
+      dateModified: (data.updatedDate ?? data.pubDate).toISOString().slice(0, 10),
+      wordCount: words,
+      inLanguage: 'en-US',
+      isPartOf: { '@id': `${site}/#website` },
+      about: data.topics,
+      ...(data.image ? { image: `${site}${data.image}` } : {}),
+      citation: data.citations.map((c) => ({ '@type': 'CreativeWork', name: c.name, url: c.url })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name: 'Articles', item: `${site}/articles/` },
+        { '@type': 'ListItem', position: 3, name: data.title, item: url },
+      ],
+    },
+  ],
+};
+---
+
+<Layout title={data.title} description={data.description} ogType="article">
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <section class="relative overflow-hidden bg-gradient-to-b from-ivory to-[#F1EBE1] border-b border-stone/70">
+    <ArchLine class="pointer-events-none absolute right-[3%] -bottom-10 hidden md:block w-[360px] text-slate/[0.10]" width={1.4} />
+    <div class="relative max-w-6xl mx-auto px-6 pt-20 md:pt-28 pb-14">
+      <div class="max-w-[720px]">
+        <a href="/articles/" class="section-label hover:text-slate">Articles</a>
+        <h1 class="h-display mt-6 text-4xl md:text-6xl">{data.title}</h1>
+        {data.dek && <p class="lede mt-6 max-w-[600px]">{data.dek}</p>}
+        <div class="mt-10 flex flex-wrap items-center gap-3 text-sm text-warm-grey">
+          <span class="font-medium text-slate">Joshua Spence</span>
+          <span aria-hidden="true">·</span>
+          <time datetime={data.pubDate.toISOString().slice(0, 10)}>{formatDate(data.pubDate)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{minutes} minute read</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {data.image && <ImageBand src={data.image} alt={data.imageAlt} position="center 50%" overlay="none" height="md" eager />}
+
+  <section class="bg-paper py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <article class="max-w-[680px] article-body">
+        <Content />
+      </article>
+
+      <aside class="max-w-[680px] mt-14 grid gap-4 sm:grid-cols-2" aria-label="Keep reading">
+        <a href={data.service.href} class="block rounded-lg border border-stone bg-ivory p-6 hover:border-brass transition-colors">
+          <span class="text-xs uppercase tracking-[0.14em] font-medium text-brass-ink">How I can help</span>
+          <span class="mt-2 block font-serif text-xl font-semibold text-slate leading-snug">{data.service.label}</span>
+        </a>
+        <a href={data.related.href} class="block rounded-lg border border-stone bg-ivory p-6 hover:border-brass transition-colors">
+          <span class="text-xs uppercase tracking-[0.14em] font-medium text-brass-ink">Keep reading</span>
+          <span class="mt-2 block font-serif text-xl font-semibold text-slate leading-snug">{data.related.label}</span>
+        </a>
+      </aside>
+
+      <div class="max-w-[680px] mt-14 rounded-xl border border-stone bg-ivory p-8 md:p-10">
+        <p class="text-xs uppercase tracking-[0.14em] font-medium text-brass-ink">A short letter for ministry leaders</p>
+        <h2 class="mt-3 font-serif text-2xl md:text-3xl font-semibold text-slate leading-snug">Get the next article, and the free guide</h2>
+        <p class="mt-3 text-ink/85 leading-relaxed">One email when a new piece goes up, plus A Pastor's Guide to AI as a thank you.</p>
+        <div class="mt-6 max-w-[420px]"><GuideForm idPrefix="article" compact /></div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Want help thinking this through" accent="for your church?" />
+</Layout>
+
+<style>
+  .article-body { font-size: 1.125rem; line-height: 1.85; color: #2B2B2B; }
+  .article-body :global(p) { margin-bottom: 1.6em; }
+  .article-body > :global(p:first-of-type) { font-size: 1.25rem; color: #101915; }
+  .article-body :global(h2) {
+    font-family: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+    font-size: 1.75rem; font-weight: 600; color: #101915; line-height: 1.2;
+    margin-top: 3rem; margin-bottom: 1.2rem; padding-top: 2rem; border-top: 1px solid #D9D2C5;
+  }
+  .article-body :global(ul), .article-body :global(ol) { margin: 0 0 1.6em 1.4em; }
+  .article-body :global(ul) { list-style: disc; }
+  .article-body :global(ol) { list-style: decimal; }
+  .article-body :global(li) { margin-bottom: 0.5em; padding-left: 0.2em; }
+  .article-body :global(a) { color: #101915; text-decoration: underline; text-decoration-color: #B08D57; text-underline-offset: 4px; }
+  .article-body :global(em) { font-family: 'Fraunces Variable', 'Fraunces', Georgia, serif; font-style: italic; color: #101915; }
+  .article-body :global(sup a) { text-decoration: none; color: #8A6A3B; font-weight: 600; padding: 0 0.1em; }
+  .article-body :global(.footnotes) { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #D9D2C5; font-size: 0.95rem; line-height: 1.6; color: #6B6660; }
+  .article-body :global(.footnotes h2) { border: 0; padding: 0; margin: 0 0 1rem; font-size: 1.1rem; }
+  .article-body :global(.cta-links) { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+</style>
