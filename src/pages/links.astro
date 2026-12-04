@@ -1,41 +1,165 @@
 ---
 // The link in the Instagram bio points here. The newest article is always first,
 // so every social post can say "link in bio" and land people on the right piece.
+//
+// Background: a 30 second mountain fog loop (public/video/fog-loop.mp4), made for
+// this site, so no stock license applies. It is muted and loads only after the
+// page has loaded. People who ask for reduced motion, or who are on Save-Data or
+// a 2G connection, see the still poster instead.
 import Layout from '../layouts/Layout.astro';
 import ArchMark from '../components/ArchMark.astro';
 import { getPublishedArticles } from '../lib/articles';
 
 const [latest, ...older] = await getPublishedArticles();
+let d = 320; // entrance delay for the links, in ms
+const next = () => `--d:${(d += 70)}ms`;
 ---
 
-<Layout title="Links" description="The newest article, the free guide, and a free Clarity Call with Joshua Spence." noindex hideGuidePrompt>
-  <section class="bg-ivory min-h-[80vh] py-16">
-    <div class="max-w-md mx-auto px-6 text-center">
-      <ArchMark class="mx-auto w-10" />
-      <h1 class="mt-4 font-serif text-3xl font-semibold text-slate">Joshua Spence</h1>
-      <p class="mt-2 text-warm-grey">A human approach to systems and AI</p>
+<Layout title="Links" description="The newest article, the free guide, and a free Clarity Call with Joshua Spence." noindex hideGuidePrompt bare>
+  <div class="links-bg" aria-hidden="true">
+    <video
+      id="links-video"
+      class="links-video"
+      muted
+      loop
+      playsinline
+      preload="none"
+      poster="/video/fog-poster.jpg"
+      data-src="/video/fog-loop.mp4"
+    ></video>
+    <div class="links-shade"></div>
+  </div>
 
-      <div class="mt-10 flex flex-col gap-4 text-left">
+  <section class="links-page relative z-10 min-h-[100svh] py-14 sm:py-20">
+    <div class="max-w-md mx-auto px-6 text-center text-white">
+      <div class="rise" style="--d:0ms"><ArchMark class="mx-auto w-12 text-white" /></div>
+      <h1 class="rise mt-5 font-serif text-[2.15rem] leading-tight font-semibold tracking-tight text-white" style="--d:110ms">Joshua Spence</h1>
+      <p class="rise mt-2 text-white/85" style="--d:210ms">A human approach to systems and AI</p>
+
+      <div class="mt-10 flex flex-col gap-3.5 text-left">
         {latest && (
-          <a href={`/articles/${latest.slug}/`} class="block rounded-lg bg-slate p-6 text-ivory hover:bg-slate-deep transition-colors">
-            <span class="text-xs uppercase tracking-[0.14em] font-medium text-[#EFE7D8]">New article</span>
-            <span class="mt-2 block font-serif text-xl font-semibold leading-snug">{latest.data.title}</span>
+          <a href={`/articles/${latest.slug}/`} class="glass glass-feature rise" style={next()}>
+            <span class="text-[0.7rem] uppercase tracking-[0.16em] font-medium text-[#D9BE8E]">New article</span>
+            <span class="mt-2 block font-serif text-xl font-semibold leading-snug text-white">{latest.data.title}</span>
           </a>
         )}
-        <a href="/guide/" class="block rounded-lg border border-stone bg-paper p-5 hover:border-brass transition-colors">
-          <span class="font-medium text-slate">Free guide: A Pastor's Guide to AI</span>
+        <a href="/guide/" class="glass rise" style={next()}>
+          <span class="font-medium text-white">Free guide: A Pastor's Guide to AI</span>
         </a>
-        <a href="/book/" class="block rounded-lg border border-stone bg-paper p-5 hover:border-brass transition-colors">
-          <span class="font-medium text-slate">Book a free 30 minute Clarity Call</span>
+        <a href="/book/" class="glass rise" style={next()}>
+          <span class="font-medium text-white">Book a free 30 minute Clarity Call</span>
         </a>
         {older.slice(0, 3).map((a) => (
-          <a href={`/articles/${a.slug}/`} class="block rounded-lg border border-stone bg-paper p-5 hover:border-brass transition-colors">
-            <span class="text-ink/85">{a.data.title}</span>
+          <a href={`/articles/${a.slug}/`} class="glass rise" style={next()}>
+            <span class="text-white/90">{a.data.title}</span>
           </a>
         ))}
-        <a href="/articles/" class="block text-center text-sm text-warm-grey underline decoration-brass underline-offset-4 mt-2">All articles</a>
-        <a href="https://www.linkedin.com/in/joshuarspence/" rel="me noopener noreferrer" target="_blank" class="block text-center text-sm text-warm-grey underline decoration-brass underline-offset-4">Connect on LinkedIn</a>
+        <a href="/articles/" class="soft-link rise mt-3" style={next()}>All articles</a>
+        <a href="https://www.linkedin.com/in/joshuarspence/" rel="me noopener noreferrer" target="_blank" class="soft-link rise" style={next()}>Connect on LinkedIn</a>
+        <a href="/" class="rise mt-6 block text-center text-xs tracking-[0.14em] uppercase text-white/60 hover:text-white transition-colors" style={next()}>joshuaspence.co</a>
       </div>
     </div>
   </section>
 </Layout>
+
+<style is:global>
+  body:has(.links-page) { background: #101915; }
+</style>
+
+<style>
+  .links-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: #101915 url('/video/fog-poster.jpg') center / cover no-repeat;
+  }
+  .links-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.6s ease;
+  }
+  .links-video.is-on { opacity: 1; }
+  .links-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(9, 15, 13, 0.55) 0%, rgba(9, 15, 13, 0.18) 38%, rgba(9, 15, 13, 0.30) 70%, rgba(9, 15, 13, 0.62) 100%);
+  }
+
+  .glass {
+    display: block;
+    padding: 1.15rem 1.35rem;
+    border-radius: 14px;
+    background: rgba(11, 18, 16, 0.66);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  }
+  .glass:hover {
+    background: rgba(11, 18, 16, 0.78);
+    border-color: rgba(176, 141, 87, 0.65);
+    transform: translateY(-1px);
+  }
+  .glass:focus-visible,
+  .soft-link:focus-visible {
+    outline: 2px solid #D9BE8E;
+    outline-offset: 3px;
+  }
+  .glass-feature {
+    padding: 1.4rem 1.5rem;
+    border-left: 2px solid #B08D57;
+  }
+  /* Browsers without backdrop blur get a darker, still readable glass. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass { background: rgba(11, 18, 16, 0.86); }
+  }
+
+  .soft-link {
+    display: block;
+    text-align: center;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.82);
+    text-decoration: underline;
+    text-decoration-color: #B08D57;
+    text-underline-offset: 4px;
+  }
+  .soft-link:hover { color: #fff; }
+
+  /* Entrance: name, title and logo rise in, then the links follow one by one. */
+  .rise {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) forwards;
+  }
+  @keyframes rise {
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rise { opacity: 1; transform: none; animation: none; }
+    .links-video { display: none; }
+    .glass:hover { transform: none; }
+  }
+</style>
+
+<script>
+  // Start the fog loop only after the page has loaded, and only when it won't
+  // cost the visitor: no reduced motion, no Save-Data, no 2G connection.
+  const video = document.getElementById('links-video') as HTMLVideoElement | null;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  const slow = !!conn && (conn.saveData === true || /(^|-)2g$/.test(conn.effectiveType || ''));
+
+  function start() {
+    if (!video || reduce || slow) return;
+    video.src = video.dataset.src || '';
+    video.addEventListener('playing', () => video.classList.add('is-on'), { once: true });
+    video.play().catch(() => {});
+  }
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
+</script>
