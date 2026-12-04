@@ -12,6 +12,7 @@ const navLinks = [
   { href: '/about/',       label: 'About' },
   { href: '/speaking/',    label: 'Speaking' },
   { href: '/articles/',    label: 'Articles' },
+  { href: '/resources/',   label: 'Resources' },
 ];
 
 const path = Astro.url.pathname;
@@ -24,7 +25,7 @@ const path = Astro.url.pathname;
 
     {!minimal && (
       <>
-        <div class="hidden md:flex items-center gap-8">
+        <div class="hidden lg:flex items-center gap-7 whitespace-nowrap">
           {navLinks.map(link => {
             const active = path.startsWith(link.href);
             return (
@@ -46,7 +47,7 @@ const path = Astro.url.pathname;
 
         <button
           id="mobile-toggle"
-          class="md:hidden p-2 -mr-2 text-slate"
+          class="lg:hidden p-2 -mr-2 text-slate"
           aria-label="Open menu"
           aria-expanded="false"
           aria-controls="mobile-menu"
@@ -63,7 +64,7 @@ const path = Astro.url.pathname;
   </nav>
 
   {!minimal && (
-    <div id="mobile-menu" class="hidden md:hidden border-t border-stone bg-ivory">
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-stone bg-ivory">
       <div class="max-w-6xl mx-auto px-6 py-6 flex flex-col gap-1">
         {navLinks.map(link => (
           <a href={link.href} class="font-serif text-2xl text-slate py-2">{link.label}</a>

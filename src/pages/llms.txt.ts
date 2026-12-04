@@ -21,7 +21,9 @@ Every engagement starts with a free 30 minute Clarity Call. Monthly plans are Co
 - [Speaking](https://joshuaspence.co/speaking/): talks for conferences, denominations, retreats, and church teams on AI and ministry systems
 - [Book a Clarity Call](https://joshuaspence.co/book/): schedule the free 30 minute call`;
 
-const resources = `- [A Pastor's Guide to AI](https://joshuaspence.co/guide/): free field guide with a self-check, a 30-day plan, and five prompts to copy
+const resources = `- [Free resources](https://joshuaspence.co/resources/): all free tools for pastors and church leaders
+- [Church AI Policy Template](https://joshuaspence.co/resources/church-ai-policy-template/): free, editable AI use policy for churches in Word and PDF, covering convictions, welcome uses, firm limits, privacy, sermon guidance, and adoption
+- [A Pastor's Guide to AI](https://joshuaspence.co/guide/): free field guide with a self-check, a 30-day plan, and five prompts to copy
 - [The Roman Road](https://joshuaspence.co/essays/the-roman-road/): founding essay on AI, providence, and the church's calling
 - [Articles](https://joshuaspence.co/articles/): all writing for pastors on AI and church systems
 - [RSS feed](https://joshuaspence.co/rss.xml): new articles as they publish`;

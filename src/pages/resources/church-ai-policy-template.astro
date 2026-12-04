@@ -1,0 +1,202 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const docx = '/resources/church-ai-policy-template.docx';
+const pdf = '/resources/church-ai-policy-template.pdf';
+const page = 'https://joshuaspence.co/resources/church-ai-policy-template/';
+
+const sections = [
+  ['Why we have this policy', 'Who it covers and which tools count, including the AI already built into your church software.'],
+  ['What we believe', 'The theological ground: the image of God, stewardship, and why no tool is neutral.'],
+  ['Four guiding convictions', 'AI never replaces people, brings clarity rather than confusion, is a tool and not an answer, and has clear limits.'],
+  ['Where AI is welcome', 'A table of everyday uses, from bulletins to research, with who reviews each one.'],
+  ['Sermons and teaching', 'A firm line on writing sermons, with outlines left for your preachers and elders to discern together.'],
+  ['What AI will never do here', 'No counseling, no authority over Scripture, no decisions about people, and no deception.'],
+  ['Protecting what people entrust to you', 'What never goes into an AI tool, rules for children and youth, and what to do when a mistake happens.'],
+  ['Checking, disclosure and copyright', 'A five-point check before anything goes out, plus a sample statement for your website or bulletin.'],
+  ['Approved tools and roles', 'A short tool list, a five-question test for new tools, and who owns what.'],
+  ['Adoption and acknowledgment', 'A signature page for your governing body and an acknowledgment for staff and volunteers.'],
+];
+
+const steps = [
+  ['Read the heart of it together', 'Sit down with your leadership and read What we believe, the four convictions, Where AI is welcome, and What AI will never do here. Everything else follows from those.'],
+  ['Fill in the blanks', 'Every highlighted [BRACKET] is yours to complete: your church name, your governing body, your policy owner, and your decision on sermon outlines.'],
+  ['Make it sound like you', 'Change the wording to fit your tradition and your people. Put your name and logo on it. Remove the instruction page at the front.'],
+  ['Have it reviewed, then adopt it', "Ask legal counsel who knows your state's employment, privacy and nonprofit law to look it over. Then adopt it, and have staff and volunteers sign the acknowledgment."],
+];
+
+const faqs = [
+  {
+    q: 'What should a church AI policy include?',
+    a: 'A church AI policy should say what your church believes about AI, where it is welcome, where it is never used, how member information is protected, who reviews AI-assisted work before it goes out, and who owns the policy. This template covers each of those, with blanks for your church to fill in.',
+  },
+  {
+    q: 'Can a pastor use AI to write sermons?',
+    a: "This template draws a firm line: AI may help with research and with polishing a manuscript the pastor wrote, but it does not write the argument or the words of a sermon. Whether AI may help shape an outline is left as a gray area for each church's preachers and elders to discern, and the template gives you a place to record that decision.",
+  },
+  {
+    q: 'Is this template free to use and change?',
+    a: 'Yes. It is free for any church or ministry to download, edit, rebrand and adopt. It is a starting point and not legal advice, so have it reviewed by counsel before your church adopts it.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'DigitalDocument',
+      '@id': `${page}#template`,
+      name: 'Church AI Policy Template',
+      description: 'A free, editable AI use policy template for churches: what the church believes about AI, where it is welcome, what it will never do, how member information is protected, and who is responsible.',
+      url: page,
+      author: { '@id': 'https://joshuaspence.co/#joshua' },
+      publisher: { '@id': 'https://joshuaspence.co/#practice' },
+      isAccessibleForFree: true,
+      inLanguage: 'en',
+      datePublished: '2026-12-04',
+      dateModified: '2026-12-04',
+      encodingFormat: ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/pdf'],
+      keywords: 'church AI policy, AI policy template, church technology policy, AI in ministry',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Resources', item: 'https://joshuaspence.co/resources/' },
+        { '@type': 'ListItem', position: 2, name: 'Church AI Policy Template', item: page },
+      ],
+    },
+  ],
+};
+---
+
+<Layout
+  title="Church AI Policy Template (free download)"
+  description="A free, editable AI policy template for churches. Download it in Word or PDF, fill in the blanks, and adopt it with your leadership."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <section class="bg-ivory pt-24 pb-20 md:pt-32 md:pb-24">
+    <div class="max-w-6xl mx-auto px-6 grid gap-12 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-16 items-start">
+      <div>
+        <nav aria-label="Breadcrumb" class="text-sm text-warm-grey">
+          <a href="/resources/" class="underline decoration-brass underline-offset-4 hover:text-slate">Resources</a>
+          <span aria-hidden="true"> / </span>
+          <span>Church AI Policy Template</span>
+        </nav>
+        <span class="section-label mt-6">Free template for churches</span>
+        <h1 class="mt-4 text-5xl md:text-6xl font-serif font-semibold text-slate leading-[1.04] tracking-[-0.015em]">
+          Church AI Policy <span class="accent">Template.</span>
+        </h1>
+        <p class="mt-6 text-xl text-ink/85 leading-relaxed max-w-[600px]">
+          A complete AI policy your church can download, fill in and adopt. It says what you believe about AI, where you welcome it, where you never use it, and how you protect the people who trust you.
+        </p>
+        <p class="mt-5 text-lg text-ink/85 leading-relaxed max-w-[600px]">
+          I tell every pastor I work with to start here, with a policy, before anyone touches a tool. Your people are already using AI. A policy lets you think about it together instead of leaving each person to work it out alone.
+        </p>
+        <p class="mt-8 text-sm text-warm-grey">11 pages · Word and PDF · free to edit and adopt · by Joshua Spence</p>
+      </div>
+
+      <div id="download" class="scroll-mt-24 lg:sticky lg:top-28">
+        <img
+          src="/images/policy-template-cover.webp"
+          alt="First page of the Church AI Policy Template, with instructions for using it"
+          width="900"
+          height="1164"
+          class="mx-auto w-[220px] -mb-10 relative z-10 rounded-sm border border-stone shadow-[0_24px_50px_-28px_rgba(16,25,21,0.6)]"
+        />
+        <div class="card p-7 md:p-8 pt-16 md:pt-16">
+          <h2 class="font-serif text-2xl font-semibold text-slate">Download the template</h2>
+          <p class="mt-2 text-ink/85 leading-relaxed">Free, no signup. Take the Word file if you plan to edit it.</p>
+          <div class="mt-6 flex flex-col gap-3">
+            <a href={docx} download="Church_AI_Policy_Template.docx" class="btn-primary w-full justify-center !py-3.5">
+              Download for Word (.docx)
+            </a>
+            <a href={pdf} download="Church_AI_Policy_Template.pdf" class="inline-flex w-full justify-center items-center rounded-md border border-slate/30 px-6 py-3 font-medium text-slate hover:bg-slate hover:text-ivory transition-colors">
+              Download the PDF
+            </a>
+          </div>
+          <p class="mt-4 text-xs leading-relaxed text-warm-grey">
+            Using Google Docs? Upload the Word file to your Drive and open it with Google Docs. The formatting comes through.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-paper py-16 md:py-20 border-y border-stone/70">
+    <div class="max-w-6xl mx-auto px-6">
+      <span class="section-label">What's inside</span>
+      <h2 class="mt-4 font-serif text-3xl md:text-4xl font-semibold text-slate leading-tight max-w-[700px]">Ten sections, from conviction to signature.</h2>
+      <ol class="mt-10 grid gap-x-12 gap-y-7 md:grid-cols-2 max-w-[960px]">
+        {sections.map(([title, body], i) => (
+          <li class="flex gap-4" data-reveal>
+            <span class="font-serif text-xl text-brass-ink w-7 shrink-0">{i + 1}</span>
+            <div>
+              <h3 class="font-semibold text-slate">{title}</h3>
+              <p class="mt-1 text-ink/85 leading-relaxed">{body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-ivory py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-6 grid gap-12 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-16 items-start">
+      <div>
+        <span class="section-label">How to make it your own</span>
+        <h2 class="mt-4 font-serif text-3xl md:text-4xl font-semibold text-slate leading-tight">Four steps to a policy your board can adopt.</h2>
+        <ol class="mt-10 space-y-8 max-w-[640px]">
+          {steps.map(([title, body], i) => (
+            <li class="flex gap-5" data-reveal>
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-brass font-serif text-slate">{i + 1}</span>
+              <div>
+                <h3 class="font-serif text-xl font-semibold text-slate">{title}</h3>
+                <p class="mt-2 text-ink/85 leading-relaxed">{body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <figure class="hidden lg:block">
+        <img
+          src="/images/policy-template-page.webp"
+          alt="The opening page of the policy, with highlighted blanks for the church name, governing body and policy owner"
+          width="900"
+          height="1164"
+          loading="lazy"
+          class="w-full rounded-sm border border-stone shadow-[0_24px_50px_-28px_rgba(16,25,21,0.5)]"
+        />
+        <figcaption class="mt-3 text-sm text-warm-grey">Highlighted blanks show you exactly what to fill in.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="bg-paper py-16 md:py-20 border-t border-stone/70">
+    <div class="max-w-3xl mx-auto px-6">
+      <span class="section-label">Common questions</span>
+      <div class="mt-8 divide-y divide-stone">
+        {faqs.map((f) => (
+          <div class="py-7">
+            <h2 class="font-serif text-2xl font-semibold text-slate leading-snug">{f.q}</h2>
+            <p class="mt-3 text-ink/85 leading-relaxed">{f.a}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-8 text-ink/85 leading-relaxed">
+        For the bigger picture of where a policy fits, read <a href="/articles/how-a-small-church-can-start-using-ai/" class="underline decoration-brass underline-offset-4 text-slate">How a small church can start using AI</a>. If you'd like more for your own reading, <a href="/guide/" class="underline decoration-brass underline-offset-4 text-slate">A Pastor's Guide to AI</a> is free too.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Want help shaping it"
+    accent="with your leadership?"
+    body="I help churches turn this template into a policy their board believes in, and then into everyday practice. It starts with a free 30 minute Clarity Call."
+  />
+</Layout>

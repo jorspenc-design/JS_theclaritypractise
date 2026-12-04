@@ -106,7 +106,7 @@ The good news is I've already put together an AI policy template for churches, l
 
 This space can feel busy, crowded and confusing. My hope is that as the body of Christ, as pastors and leaders, we can find clarity, so we don't forget who this is all about. It's about Jesus, so that we may be partakers and purveyors of His peace.
 
-<p class="cta-links"><a href="/guide/">Get the church AI policy template</a> · <a href="/book/">Book a free Clarity Call</a></p>
+<p class="cta-links"><a href="/resources/church-ai-policy-template/">Get the free church AI policy template</a> · <a href="/book/">Book a free Clarity Call</a></p>
 
 [^1]: Pew Research Center, ["Teens, Social Media and AI Chatbots 2025"](https://www.pewresearch.org/internet/2025/12/09/teens-social-media-and-ai-chatbots-2025/), December 9, 2025. Survey of 1,458 U.S. teens ages 13 to 17.
 [^2]: Barna Group, ["Insights on Tech, Media and Faith in 2026"](https://www.barna.com/research/state-of-the-church-2026-trends/), February 18, 2026. Surveys of 1,514 U.S. adults and 442 Protestant pastors.
