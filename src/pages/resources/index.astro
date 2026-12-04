@@ -1,0 +1,73 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const resources = [
+  {
+    href: '/resources/church-ai-policy-template/',
+    label: 'Free template',
+    title: 'Church AI Policy Template',
+    body: 'A complete AI policy your leadership can fill in and adopt: what you believe, where AI is welcome, what it will never do, and how you protect your people.',
+    meta: 'Word and PDF · no signup',
+    img: '/images/policy-template-cover.webp',
+    alt: 'First page of the Church AI Policy Template',
+    w: 900, h: 1164,
+  },
+  {
+    href: '/guide/',
+    label: 'Free field guide',
+    title: "A Pastor's Guide to AI",
+    body: 'How to use AI wisely without losing what matters most. A self-check, honest lessons from ministry, a 30-day plan, and five prompts to copy.',
+    meta: '22 pages · PDF by email',
+    img: '/images/guide-cover.webp',
+    alt: "Cover of A Pastor's Guide to AI",
+    w: 900, h: 1165,
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Free resources for pastors and churches',
+  url: 'https://joshuaspence.co/resources/',
+  author: { '@id': 'https://joshuaspence.co/#joshua' },
+  hasPart: resources.map((r) => ({ '@type': 'CreativeWork', name: r.title, url: `https://joshuaspence.co${r.href}`, isAccessibleForFree: true })),
+};
+---
+
+<Layout
+  title="Free resources for pastors"
+  description="Free tools for pastors and church leaders on AI and ministry systems, including a church AI policy template and A Pastor's Guide to AI."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <PageHeader
+    eyebrow="Resources"
+    title="Free tools for pastors"
+    accent="and church leaders."
+    lede="Practical resources you can use this week. Take them, make them your own, and share them with your team."
+  />
+
+  <section class="bg-paper py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <ul class="grid gap-8 md:grid-cols-2">
+        {resources.map((r) => (
+          <li class="card card-lift p-7 md:p-8 flex gap-6 items-start" data-reveal>
+            <img src={r.img} alt={r.alt} width={r.w} height={r.h} loading="lazy" class="w-24 md:w-28 shrink-0 rounded-sm border border-stone" />
+            <div>
+              <p class="text-xs uppercase tracking-[0.14em] font-medium text-brass-ink">{r.label}</p>
+              <h2 class="mt-2 font-serif text-2xl font-semibold text-slate leading-snug">
+                <a href={r.href} class="hover:underline decoration-brass underline-offset-4">{r.title}</a>
+              </h2>
+              <p class="mt-3 text-ink/85 leading-relaxed">{r.body}</p>
+              <p class="mt-3 text-sm text-warm-grey">{r.meta}</p>
+              <a href={r.href} class="mt-5 inline-block font-medium text-slate underline decoration-brass underline-offset-4">Get it free <span aria-hidden="true">→</span></a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title="Want help putting these" accent="to work?" />
+</Layout>
