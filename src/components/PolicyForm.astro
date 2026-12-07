@@ -1,0 +1,108 @@
+---
+// Signup form for the Church AI Policy Template.
+// The visitor's browser sends the signup straight to Kit's public form endpoint,
+// the same way GuideForm does, so no API key or secret is involved.
+// After a successful signup the visitor lands on the thanks page, where the
+// Word and PDF downloads are. Without JavaScript the form posts to Kit directly,
+// and Kit redirects to the thanks page (set as the form's success URL in Kit).
+//
+// KIT_FORM_ID is the Kit form "Church AI Policy Template". While it is empty the
+// form runs in preview mode: nothing is sent anywhere, and submitting just shows
+// the thanks page. A production build on Netlify refuses to finish without it,
+// so the page can never go live with a form that does nothing.
+const KIT_FORM_ID = '';
+
+if (!KIT_FORM_ID && process.env.CONTEXT === 'production') {
+  throw new Error('PolicyForm: set KIT_FORM_ID to the Kit form id before deploying to production.');
+}
+
+const preview = !KIT_FORM_ID;
+const action = preview ? '/resources/church-ai-policy-template/thanks/' : `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
+const thanks = '/resources/church-ai-policy-template/thanks/';
+const field = 'mt-1.5 w-full rounded-md border border-stone bg-paper px-4 py-3 text-base text-ink placeholder:text-warm-grey focus:outline-none focus:ring-2 focus:ring-brass';
+---
+
+<form action={action} method={preview ? 'GET' : 'POST'} data-policy-form data-preview={preview ? 'true' : undefined} data-thanks={thanks} class="relative space-y-4" novalidate>
+  {preview && (
+    <p class="rounded-md border border-brass/50 bg-brass/10 px-3 py-2 text-xs text-ink/85">
+      Preview: this form isn't connected to Kit yet, so nothing you type is sent anywhere.
+    </p>
+  )}
+  <div>
+    <label for="policy-first-name" class="block text-sm font-medium text-ink/85">First name</label>
+    <input id="policy-first-name" name="fields[first_name]" type="text" autocomplete="given-name" required maxlength="60" class={field} />
+  </div>
+  <div>
+    <label for="policy-email" class="block text-sm font-medium text-ink/85">Email address</label>
+    <input id="policy-email" name="email_address" type="email" autocomplete="email" inputmode="email" required maxlength="254" class={field} />
+  </div>
+
+  <!-- Honeypot for bots. Hidden from people and from screen readers. -->
+  <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+    <label for="policy-company">Company</label>
+    <input id="policy-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <p class="hidden text-sm font-medium text-clay" data-policy-error role="alert"></p>
+
+  <button type="submit" class="btn-primary w-full justify-center !py-3.5" data-policy-submit>
+    Get the template
+  </button>
+  <p class="text-xs leading-relaxed text-warm-grey">
+    The download opens right away. After that I'll send an occasional note, and you can unsubscribe anytime.
+  </p>
+</form>
+
+<script>
+  const SIGNED_UP = 'policy-template-signed-up';
+  document.querySelectorAll<HTMLFormElement>('form[data-policy-form]').forEach((form) => {
+    if (form.dataset.enhanced) return;
+    form.dataset.enhanced = 'true';
+    const thanks = form.dataset.thanks || '/resources/church-ai-policy-template/thanks/';
+    const preview = form.dataset.preview === 'true';
+    const error = form.querySelector<HTMLElement>('[data-policy-error]');
+    const button = form.querySelector<HTMLButtonElement>('[data-policy-submit]');
+    const label = button?.textContent?.trim() || 'Get the template';
+    const showError = (message: string, focus?: HTMLInputElement | null) => {
+      if (error) {
+        error.textContent = message;
+        error.classList.remove('hidden');
+      }
+      focus?.focus();
+    };
+    const done = (url = thanks) => {
+      try { localStorage.setItem(SIGNED_UP, '1'); } catch {}
+      window.location.href = url;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const name = form.querySelector<HTMLInputElement>('input[name="fields[first_name]"]');
+      const email = form.querySelector<HTMLInputElement>('input[name="email_address"]');
+      const trap = form.querySelector<HTMLInputElement>('input[name="company"]');
+      // A filled honeypot means a bot. Act as if it worked and send nothing.
+      if (trap && trap.value) { window.location.href = thanks; return; }
+      if (name && !name.value.trim()) return showError('Please enter your first name.', name);
+      if (email && !email.checkValidity()) return showError('Please enter a valid email address.', email);
+      error?.classList.add('hidden');
+      if (preview) return done();
+      if (button) { button.disabled = true; button.textContent = 'Sending…'; }
+      try {
+        const body = new FormData(form);
+        body.delete('company');
+        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.status === 'success') return done();
+        // Kit wants a quick human check first. Kit finishes the signup there and
+        // sends the visitor on to the form's success URL, the thanks page.
+        if (res.ok && data.status === 'quarantined' && typeof data.url === 'string' && data.url.startsWith('https://app.kit.com/')) {
+          return done(data.url);
+        }
+        showError('Something went wrong. Please try again in a minute.');
+      } catch {
+        showError('Something went wrong. Please check your connection and try again.');
+      }
+      if (button) { button.disabled = false; button.textContent = label; }
+    });
+  });
+</script>

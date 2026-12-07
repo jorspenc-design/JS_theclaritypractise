@@ -1,0 +1,45 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+
+const docx = '/resources/church-ai-policy-template.docx';
+const pdf = '/resources/church-ai-policy-template.pdf';
+---
+
+<Layout
+  title="Your church AI policy template"
+  description="Download the Church AI Policy Template in Word or PDF."
+  noindex={true}
+>
+  <section class="bg-ivory pt-24 pb-20 md:pt-32 md:pb-24">
+    <div class="max-w-3xl mx-auto px-6">
+      <span class="section-label">Church AI Policy Template</span>
+      <h1 class="mt-4 text-5xl md:text-6xl font-serif font-semibold text-slate leading-[1.04] tracking-[-0.015em]">
+        Here's your <span class="accent">template.</span>
+      </h1>
+      <p class="mt-6 text-xl text-ink/85 leading-relaxed max-w-[600px]">
+        Thanks for signing up. Take the Word file if you plan to edit it, which most churches will.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3 max-w-[600px]">
+        <a href={docx} download="Church_AI_Policy_Template.docx" class="btn-primary justify-center !py-3.5">Download for Word (.docx)</a>
+        <a href={pdf} download="Church_AI_Policy_Template.pdf" class="inline-flex justify-center items-center rounded-md border border-slate/30 px-6 py-3 font-medium text-slate hover:bg-slate hover:text-ivory transition-colors">Download the PDF</a>
+      </div>
+      <p class="mt-5 text-sm text-warm-grey max-w-[600px]">
+        Using Google Docs? Upload the Word file to your Drive and open it with Google Docs. The formatting comes through.
+      </p>
+      <p class="mt-10 text-lg text-ink/85 leading-relaxed max-w-[600px]">
+        Start by reading What we believe and the four convictions with your leadership. The rest of the policy follows from those. The <a href="/resources/church-ai-policy-template/" class="underline decoration-brass underline-offset-4 text-slate">template page</a> has the four steps to make it your own.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Want help shaping it"
+    accent="with your leadership?"
+    body="I help churches turn this template into a policy their board believes in, and then into everyday practice. It starts with a free 30 minute Clarity Call."
+  />
+</Layout>
+
+<script>
+  try { localStorage.setItem('policy-template-signed-up', '1'); } catch {}
+</script>

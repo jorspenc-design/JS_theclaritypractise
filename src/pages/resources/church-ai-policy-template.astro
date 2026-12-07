@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import PolicyForm from '../../components/PolicyForm.astro';
 
 const docx = '/resources/church-ai-policy-template.docx';
 const pdf = '/resources/church-ai-policy-template.pdf';
@@ -37,7 +38,7 @@ const faqs = [
   },
   {
     q: 'Is this template free to use and change?',
-    a: 'Yes. It is free for any church or ministry to download, edit, rebrand and adopt. It is a starting point and not legal advice, so have it reviewed by counsel before your church adopts it.',
+    a: 'Yes. It is free for any church or ministry to download, edit, rebrand and adopt. You give your first name and email to get it. It is a starting point and not legal advice, so have it reviewed by counsel before your church adopts it.',
   },
 ];
 
@@ -110,19 +111,20 @@ const schema = {
           class="mx-auto w-[220px] -mb-10 relative z-10 rounded-sm border border-stone shadow-[0_24px_50px_-28px_rgba(16,25,21,0.6)]"
         />
         <div class="card p-7 md:p-8 pt-16 md:pt-16">
-          <h2 class="font-serif text-2xl font-semibold text-slate">Download the template</h2>
-          <p class="mt-2 text-ink/85 leading-relaxed">Free, no signup. Take the Word file if you plan to edit it.</p>
-          <div class="mt-6 flex flex-col gap-3">
-            <a href={docx} download="Church_AI_Policy_Template.docx" class="btn-primary w-full justify-center !py-3.5">
-              Download for Word (.docx)
-            </a>
-            <a href={pdf} download="Church_AI_Policy_Template.pdf" class="inline-flex w-full justify-center items-center rounded-md border border-slate/30 px-6 py-3 font-medium text-slate hover:bg-slate hover:text-ivory transition-colors">
-              Download the PDF
-            </a>
+          <h2 class="font-serif text-2xl font-semibold text-slate">Get the template</h2>
+          <div data-policy-signup>
+            <p class="mt-2 text-ink/85 leading-relaxed">Enter your name and email, and the Word and PDF downloads open right away.</p>
+            <div class="mt-6">
+              <PolicyForm />
+            </div>
           </div>
-          <p class="mt-4 text-xs leading-relaxed text-warm-grey">
-            Using Google Docs? Upload the Word file to your Drive and open it with Google Docs. The formatting comes through.
-          </p>
+          <div class="hidden" data-policy-returning>
+            <p class="mt-2 text-ink/85 leading-relaxed">Welcome back. Your downloads are right here.</p>
+            <div class="mt-3 flex flex-col gap-3">
+              <a href={docx} download="Church_AI_Policy_Template.docx" class="btn-primary w-full justify-center !py-3.5">Download for Word (.docx)</a>
+              <a href={pdf} download="Church_AI_Policy_Template.pdf" class="inline-flex w-full justify-center items-center rounded-md border border-slate/30 px-6 py-3 font-medium text-slate hover:bg-slate hover:text-ivory transition-colors">Download the PDF</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -193,6 +195,16 @@ const schema = {
       </p>
     </div>
   </section>
+
+  <script>
+    // Someone who already signed up on this browser gets the downloads, not the form again.
+    try {
+      if (localStorage.getItem('policy-template-signed-up') === '1') {
+        document.querySelector('[data-policy-returning]')?.classList.remove('hidden');
+        document.querySelector('[data-policy-signup]')?.classList.add('hidden');
+      }
+    } catch {}
+  </script>
 
   <CtaBand
     title="Want help shaping it"
