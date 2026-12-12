@@ -1,0 +1,16 @@
+---
+// "Latest on YouTube" card beside the hero. Rendered at build time from the channel feed
+// and refreshed in the browser from /api/latest-videos (see YouTubeSection.astro).
+import { heroCardInner } from '../lib/youtube-render';
+import type { Video } from '../lib/youtube';
+
+interface Props { videos: Video[]; class?: string }
+const { videos, class: cls = '' } = Astro.props;
+---
+
+<aside
+  class={`bg-paper border border-stone p-5 ${cls}`}
+  aria-label="Latest video on YouTube"
+  data-yt-hero
+  set:html={heroCardInner(videos)}
+/>

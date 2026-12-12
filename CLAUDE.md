@@ -58,6 +58,10 @@ Defined in `tailwind.config.mjs` and mirrored as CSS variables in `src/styles/gl
 - `PageHeader.astro`: eyebrow, headline with optional italic accent, lede, faint arch watermark
 - `CtaBand.astro`: Night Pine closing call to action with arch watermark
 - `ArchLine.astro`: outline arch for decoration (`draw` animates it on scroll)
+- `YouTubeHeroCard.astro` / `YouTubeSection.astro`: homepage YouTube card and "From the channel" section (#watch).
+  Markup comes from `src/lib/youtube-render.ts`, used both at build time and for the live refresh.
+- Functions: `/api/latest-videos` (newest 3 videos as JSON, CDN cached ~1 hour) and `/watch/latest`
+  (302 to the newest video, the stable link for bios and emails). Joshua posts about monthly; never claim a weekly cadence.
 - Add `data-reveal` to any element to fade it in on scroll. Content stays visible without JavaScript.
 
 ## Security

@@ -28,6 +28,12 @@ const resources = `- [Free resources](https://joshuaspence.co/resources/): all f
 - [Articles](https://joshuaspence.co/articles/): all writing for pastors on AI and church systems
 - [RSS feed](https://joshuaspence.co/rss.xml): new articles as they publish`;
 
+const video = `## Video
+
+- [YouTube channel](https://www.youtube.com/@JoshuaRossSpence_Official): short videos from Joshua Spence for pastors on the church, systems, and AI
+- [Latest video](https://joshuaspence.co/watch/latest): always redirects to the newest video on the channel
+- [From the channel](https://joshuaspence.co/#watch): the newest videos on the homepage`;
+
 const contact = `## Contact
 
 - Email: joshua@joshuaspence.org
@@ -38,7 +44,7 @@ export async function GET() {
   const list = articles
     .map((a) => `- [${a.data.title}](${site}/articles/${a.slug}/): ${a.data.description}`)
     .join('\n');
-  const body = [intro, '## Resources\n\n' + resources, articles.length ? '## Articles\n\n' + list : '', contact]
+  const body = [intro, '## Resources\n\n' + resources, articles.length ? '## Articles\n\n' + list : '', video, contact]
     .filter(Boolean)
     .join('\n\n') + '\n';
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
