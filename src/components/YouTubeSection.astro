@@ -1,0 +1,98 @@
+---
+// "From the channel" homepage section (id="watch"). The newest video uses a lite facade:
+// a thumbnail and play button first, with the youtube-nocookie iframe loaded only on click.
+// Everything is in the static HTML; a small script refreshes it from /api/latest-videos.
+import { watchMainInner, watchRowsInner, SUBSCRIBE_URL, CHANNEL_VIDEOS_URL } from '../lib/youtube-render';
+import type { Video } from '../lib/youtube';
+
+interface Props { videos: Video[] }
+const { videos } = Astro.props;
+
+const trust = [
+  { lead: 'Real ministry problems.', body: 'Every video starts from something a church is actually stuck on.' },
+  { lead: 'Fourteen years inside the work.', body: 'Pastor, COO and CEO before consultant.' },
+  { lead: 'Nothing to buy at the end.', body: 'If it helps, use it. If you want help, the call is free.' },
+];
+---
+
+<!-- Ivory margin around the Deep Pine panel, so it never touches the dark Roman Road band above or the Night Pine closing band below. -->
+<section id="watch" class="bg-ivory py-12 md:py-20 scroll-mt-[72px]" aria-labelledby="watch-heading" data-yt-latest={videos[0]?.id ?? ''}>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="on-dark bg-pine-deep px-5 py-12 sm:px-8 md:px-12 md:py-16">
+
+      <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between" data-reveal>
+        <div class="max-w-[640px]">
+          <span class="section-label">From the channel</span>
+          <h2 id="watch-heading" class="mt-5 font-serif font-semibold text-ivory text-[2.1rem] sm:text-[2.5rem] md:text-[46px] leading-[1.12] tracking-[-0.01em]">
+            Thinking out loud about the church, <span class="font-serif italic font-normal text-ivory">systems and AI.</span>
+          </h2>
+          <p class="mt-6 text-[18px] leading-relaxed text-[#EFE7D8]">
+            Short, honest videos for pastors who want to use these tools without losing what matters most. I show my work, name the tradeoffs, and leave the decisions with you.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-7 gap-y-4 lg:shrink-0 lg:pb-1">
+          <a href={SUBSCRIBE_URL} class="inline-flex items-center gap-2 px-6 py-3 bg-ivory text-pine font-sans font-semibold text-[15px] rounded-md transition-colors duration-200 hover:bg-paper">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.25" /><path d="M10 8.6v6.8l5.6-3.4z" fill="currentColor" stroke="none" /></svg>
+            Subscribe on YouTube
+          </a>
+          <a href={CHANNEL_VIDEOS_URL} class="font-sans font-medium text-[15px] text-ivory underline decoration-brass decoration-[1.5px] underline-offset-[6px] hover:decoration-ivory">See all videos</a>
+        </div>
+      </div>
+
+      <div class="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-14">
+        <div data-yt-main set:html={watchMainInner(videos)} />
+
+        <div>
+          <ul class="flex flex-col gap-6 empty:hidden" aria-label="Earlier videos" data-yt-rows set:html={watchRowsInner(videos)} />
+          <div class="border-t border-brass pt-7 mt-8 [ul:empty+&]:mt-0 space-y-5" data-yt-trust>
+            {trust.map((t) => (
+              <p class="text-[17px] leading-relaxed text-[#EFE7D8]"><strong class="font-semibold text-ivory">{t.lead}</strong> {t.body}</p>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { heroCardInner, watchMainInner, watchRowsInner } from '../lib/youtube-render';
+  import type { Video } from '../lib/youtube';
+
+  const section = document.getElementById('watch');
+  const hero = document.querySelector<HTMLElement>('[data-yt-hero]');
+  const main = document.querySelector<HTMLElement>('[data-yt-main]');
+  const rows = document.querySelector<HTMLElement>('[data-yt-rows]');
+
+  // Lite embed: swap the thumbnail for the privacy-enhanced player only when someone clicks play.
+  main?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-yt-play]');
+    if (!btn) return;
+    const frame = btn.closest('[data-yt-frame]');
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(btn.dataset.ytPlay!)}?autoplay=1&rel=0`;
+    iframe.title = btn.dataset.ytTitle || 'YouTube video';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.className = 'absolute inset-0 h-full w-full border-0';
+    frame?.replaceChildren(iframe);
+    iframe.focus();
+  });
+
+  // Refresh from the live feed. If it fails or returns nothing, the built HTML stays as it is.
+  fetch('/api/latest-videos')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data: { videos?: Video[] } | null) => {
+      const videos = data?.videos ?? [];
+      if (!videos.length || !section) return;
+      if (videos[0].id === section.dataset.ytLatest && videos.length === (rows?.children.length ?? 0) + 1) return;
+      // Don't swap out a video someone is already watching.
+      if (main?.querySelector('iframe')) return;
+      section.dataset.ytLatest = videos[0].id;
+      if (hero) hero.innerHTML = heroCardInner(videos);
+      if (main) main.innerHTML = watchMainInner(videos);
+      if (rows) rows.innerHTML = watchRowsInner(videos);
+    })
+    .catch(() => {});
+</script>

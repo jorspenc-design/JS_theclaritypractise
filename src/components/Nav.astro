@@ -16,6 +16,10 @@ const navLinks = [
 ];
 
 const path = Astro.url.pathname;
+
+// "Watch" pill: goes to the YouTube section on the homepage.
+const playIcon = '<svg class="h-4 w-4 text-brass-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M10 8.6v6.8l5.6-3.4z" fill="currentColor" stroke="none"/></svg>';
+const watchPill = 'inline-flex items-center gap-1.5 rounded-full border border-brass px-3.5 py-1.5 font-sans font-semibold text-[15px] text-pine transition-colors duration-200 hover:bg-paper';
 ---
 
 <header id="site-header" class="sticky top-0 z-50 bg-ivory/90 backdrop-blur-md border-b border-transparent transition-[border-color,box-shadow] duration-300">
@@ -25,7 +29,7 @@ const path = Astro.url.pathname;
 
     {!minimal && (
       <>
-        <div class="hidden lg:flex items-center gap-7 whitespace-nowrap">
+        <div class="hidden xl:flex items-center gap-7 whitespace-nowrap">
           {navLinks.map(link => {
             const active = path.startsWith(link.href);
             return (
@@ -40,6 +44,7 @@ const path = Astro.url.pathname;
               </a>
             );
           })}
+          <a href="/#watch" class={watchPill}><Fragment set:html={playIcon} />Watch</a>
           <a href="/book/" class="btn-primary !py-2.5 !px-5">
             Book a Clarity Call
           </a>
@@ -47,7 +52,7 @@ const path = Astro.url.pathname;
 
         <button
           id="mobile-toggle"
-          class="lg:hidden p-2 -mr-2 text-slate"
+          class="xl:hidden p-2 -mr-2 text-slate"
           aria-label="Open menu"
           aria-expanded="false"
           aria-controls="mobile-menu"
@@ -64,11 +69,12 @@ const path = Astro.url.pathname;
   </nav>
 
   {!minimal && (
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-stone bg-ivory">
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-stone bg-ivory">
       <div class="max-w-6xl mx-auto px-6 py-6 flex flex-col gap-1">
         {navLinks.map(link => (
           <a href={link.href} class="font-serif text-2xl text-slate py-2">{link.label}</a>
         ))}
+        <a href="/#watch" class={`${watchPill} self-start mt-4 !text-base !px-4 !py-2`}><Fragment set:html={playIcon} />Watch</a>
         <a href="/book/" class="btn-primary self-start mt-4">Book a Clarity Call</a>
       </div>
     </div>
@@ -82,14 +88,16 @@ const path = Astro.url.pathname;
   const open   = document.getElementById('icon-open');
   const close  = document.getElementById('icon-close');
 
-  toggle?.addEventListener('click', () => {
-    const expanded = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!expanded));
-    toggle.setAttribute('aria-label', expanded ? 'Open menu' : 'Close menu');
-    menu?.classList.toggle('hidden');
-    open?.classList.toggle('hidden');
-    close?.classList.toggle('hidden');
-  });
+  const setMenu = (show: boolean) => {
+    toggle?.setAttribute('aria-expanded', String(show));
+    toggle?.setAttribute('aria-label', show ? 'Close menu' : 'Open menu');
+    menu?.classList.toggle('hidden', !show);
+    open?.classList.toggle('hidden', show);
+    close?.classList.toggle('hidden', !show);
+  };
+  toggle?.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  // Close the menu when a link jumps to a section on the same page (the Watch link on the homepage).
+  menu?.querySelectorAll('a[href*="#"]').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 
   // A hairline and soft shadow appear once the page scrolls under the header.
   const onScroll = () => {

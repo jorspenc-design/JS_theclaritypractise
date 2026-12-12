@@ -4,6 +4,34 @@ import ArchMark from '../components/ArchMark.astro';
 import ArchLine from '../components/ArchLine.astro';
 import CtaBand from '../components/CtaBand.astro';
 import ImageBand from '../components/ImageBand.astro';
+import YouTubeHeroCard from '../components/YouTubeHeroCard.astro';
+import YouTubeSection from '../components/YouTubeSection.astro';
+import { fetchLatestVideos } from '../lib/youtube';
+
+// Newest videos from the YouTube channel, read at build time so the HTML (and the
+// VideoObject structured data below) is there for crawlers that don't run JavaScript.
+// The page refreshes them live from /api/latest-videos.
+const videos = await fetchLatestVideos(3);
+const site = 'https://joshuaspence.co';
+const videoSchema = videos.length
+  ? {
+      '@context': 'https://schema.org',
+      '@graph': videos.map((v) => ({
+        '@type': 'VideoObject',
+        '@id': `${v.url}#video`,
+        name: v.title,
+        description: v.description || v.title,
+        thumbnailUrl: [v.thumbnail],
+        uploadDate: v.published,
+        embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
+        contentUrl: v.url,
+        url: v.url,
+        inLanguage: 'en-US',
+        author: { '@id': `${site}/#joshua` },
+        publisher: { '@id': `${site}/#practice` },
+      })),
+    }
+  : null;
 
 const phases = [
   { num: '01', title: 'Name the pain',         body: 'Where the friction actually lives, and what used to work but doesn’t anymore.' },
@@ -53,8 +81,8 @@ const audiences = [
       ></div>
     </div>
 
-    <div class="relative z-10 max-w-6xl mx-auto px-6 pt-20 pb-24 md:pt-32 md:pb-36">
-      <div class="max-w-[560px]">
+    <div class="relative z-10 max-w-6xl mx-auto px-6 pt-20 pb-24 md:pt-32 md:pb-36 grid gap-x-12 lg:grid-cols-[minmax(0,560px)_340px] lg:justify-between">
+      <div class="max-w-[560px] lg:col-start-1 lg:row-start-1">
         <span class="section-label">The Clarity Practice · Lexington, Kentucky</span>
         <h1 class="h-display mt-6 text-[2.9rem] md:text-[3.5rem] lg:text-[4rem] max-w-[500px]">
           Helping tired leaders do more with <span class="accent">less.</span>
@@ -66,11 +94,12 @@ const audiences = [
           <a href="/book/" class="btn-primary-lg">Book a free Clarity Call <span class="btn-arrow">→</span></a>
           <a href="/how-we-work/" class="btn-ghost">See how I work</a>
         </div>
-        <p class="mt-12 flex items-center gap-3 text-sm text-warm-grey">
-          <ArchMark class="h-5 w-auto text-slate" />
-          <span>A human approach to systems and AI</span>
-        </p>
       </div>
+      <YouTubeHeroCard videos={videos} class="mt-12 w-full max-w-[420px] lg:mt-0 lg:max-w-none lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-end" />
+      <p class="mt-12 flex items-center gap-3 text-sm text-warm-grey lg:col-start-1 lg:row-start-2">
+        <ArchMark class="h-5 w-auto text-slate" />
+        <span>A human approach to systems and AI</span>
+      </p>
     </div>
   </section>
 
@@ -212,6 +241,10 @@ const audiences = [
       </div>
     </div>
   </section>
+
+  <!-- FROM THE CHANNEL -->
+  <YouTubeSection videos={videos} />
+  {videoSchema && <script type="application/ld+json" set:html={JSON.stringify(videoSchema)} />}
 
   <CtaBand title="Ready to" accent="begin?" />
 
