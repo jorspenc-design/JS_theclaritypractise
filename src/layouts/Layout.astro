@@ -123,6 +123,7 @@ const ogImage = new URL('/og-image.png', Astro.site);
 
     <title>{fullTitle}</title>
     <script type="application/ld+json" set:html={JSON.stringify(siteSchema)} />
+    <script is:inline defer src="/metricool.js"></script>
   </head>
 
   <body>
