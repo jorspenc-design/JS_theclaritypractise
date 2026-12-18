@@ -5,6 +5,7 @@ dek: Start with a policy, not a tool. Then one real problem, one AI, and 30 days
 hook: Start with a policy, not a tool.
 excerpt: A small church can start with AI by writing a short policy before it touches a single tool. Then pick one real problem from your weekly rhythm, work on it with one AI model for 30 days, and keep care, counsel and preaching human.
 pubDate: 2026-12-04
+category: ai-and-the-church
 service:
   href: /how-we-work/
   label: The Clarity Conversation, how I help a church find its first step

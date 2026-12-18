@@ -23,6 +23,8 @@ const articles = defineCollection({
     // Every article links one service page and one other piece of writing.
     service: z.object({ href: z.string(), label: z.string() }),
     related: z.object({ href: z.string(), label: z.string() }),
+    // Every article lives in exactly one of the three shelves on /articles/ (see src/lib/categories.ts).
+    category: z.enum(['ai-and-the-church', 'theology', 'systems-and-leadership']),
     topics: z.array(z.string()).default([]),
     // Sources behind any number or research claim, for the Article schema.
     citations: z.array(z.object({ name: z.string(), url: z.string().url() })).default([]),

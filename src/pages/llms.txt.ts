@@ -1,4 +1,5 @@
 import { getPublishedArticles } from '../lib/articles';
+import { categories } from '../lib/categories';
 
 // llms.txt is built at deploy time so every published article is listed for AI tools
 // without anyone editing this file. Update the fixed text here when pages, prices, or offers change.
@@ -25,7 +26,7 @@ const resources = `- [Free resources](https://joshuaspence.co/resources/): all f
 - [Church AI Policy Template](https://joshuaspence.co/resources/church-ai-policy-template/): free, editable AI use policy for churches in Word and PDF, covering convictions, welcome uses, firm limits, privacy, sermon guidance, and adoption
 - [A Pastor's Guide to AI](https://joshuaspence.co/guide/): free field guide with a self-check, a 30-day plan, and five prompts to copy
 - [The Roman Road](https://joshuaspence.co/essays/the-roman-road/): founding essay on AI, providence, and the church's calling
-- [Articles](https://joshuaspence.co/articles/): all writing for pastors on AI and church systems
+- [Articles](https://joshuaspence.co/articles/): all writing for pastors, on three shelves: AI and the church, Theology, and Systems and leadership
 - [RSS feed](https://joshuaspence.co/rss.xml): new articles as they publish`;
 
 const video = `## Video
@@ -41,9 +42,17 @@ const contact = `## Contact
 
 export async function GET() {
   const articles = await getPublishedArticles();
-  const list = articles
-    .map((a) => `- [${a.data.title}](${site}/articles/${a.slug}/): ${a.data.description}`)
-    .join('\n');
+  // Articles grouped by shelf, so an AI tool can see what Joshua writes about at a glance.
+  const list = categories
+    .map((c) => {
+      const items = articles
+        .filter((a) => a.data.category === c.slug)
+        .map((a) => `- [${a.data.title}](${site}/articles/${a.slug}/): ${a.data.description}`);
+      if (c.slug === 'theology') items.push(`- [The Roman Road](${site}/essays/the-roman-road/): founding essay on AI, providence, and the church's calling`);
+      return items.length ? `### [${c.label}](${site}/articles/category/${c.slug}/)\n\n${c.blurb}\n\n${items.join('\n')}` : '';
+    })
+    .filter(Boolean)
+    .join('\n\n');
   const body = [intro, '## Resources\n\n' + resources, articles.length ? '## Articles\n\n' + list : '', video, contact]
     .filter(Boolean)
     .join('\n\n') + '\n';
