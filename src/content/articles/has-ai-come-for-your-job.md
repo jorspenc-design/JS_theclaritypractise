@@ -6,6 +6,8 @@ hook: Software is where AI should win biggest. The human bottleneck is still hol
 excerpt: Despite the headlines, AI has not replaced most jobs. A Harvard study of software firms found AI agents produced more code but no detectable change in employment, because people still had to review and judge the work. AI makes you better at what you already do.
 pubDate: 2026-11-16
 updatedDate: 2026-12-18
+image: /images/article-has-ai-come-for-your-job.webp
+imageAlt: A man working on a laptop at a wooden desk beside a bright window
 category: ai-and-the-church
 service:
   href: /how-we-work/

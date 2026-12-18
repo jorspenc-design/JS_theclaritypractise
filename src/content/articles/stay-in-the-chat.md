@@ -5,6 +5,8 @@ dek: When making things got cheap, finishing became the discipline.
 hook: Six versions of the same document, and no idea which one is right.
 excerpt: AI makes it easy to produce far more files than anyone will use. The fix is a simple practice. Stay in one chat until the one thing you came to make is finished, read it with your own eyes, and save a single final copy in one place.
 pubDate: 2026-11-02
+image: /images/article-stay-in-the-chat.webp
+imageAlt: A cluttered desk at night with a notebook, pens and a laptop
 category: systems-and-leadership
 service:
   href: /services/

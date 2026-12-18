@@ -5,6 +5,8 @@ dek: Gen Z is lonely, and many are turning to AI for company. The church has a w
 hook: Being known by God is no longer one tenet among many. It is the cornerstone.
 excerpt: Half of Gen Z adults report weekend loneliness, and nearly three in four teens have tried an AI companion. If our worth rests on work, voice or skill, a machine can rival it. If it rests on being made and known by God, nothing can touch it.
 pubDate: 2026-10-26
+image: /images/article-known-by-god.webp
+imageAlt: Young adults gathered close together in a church service
 category: theology
 service:
   href: /speaking/

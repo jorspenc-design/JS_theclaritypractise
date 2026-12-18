@@ -5,6 +5,8 @@ dek: A quieter way to start with AI, from the world you already know.
 hook: Almost everyone selling the dream shows you point Z. Nobody walks you from point A.
 excerpt: The AI hype shows you the finished brand, the app and the income. Start at point A instead. Use AI on the repeatable work you already do, in the field where your history and heart already are, and let the rest be someone else's problem.
 pubDate: 2026-11-02
+image: /images/article-someone-elses-problems.webp
+imageAlt: A dirt path that splits in two across a dry field
 category: ai-and-the-church
 service:
   href: /how-we-work/

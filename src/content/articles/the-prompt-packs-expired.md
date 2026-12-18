@@ -5,6 +5,8 @@ dek: Everyone is selling you something about AI. Here's why I stopped buying.
 hook: The prompt packs didn't become wrong. They expired.
 excerpt: Most AI prompt packs, templates and apps go stale within months, because the tools keep changing. What lasts is a leader's own understanding of what AI is good for, what belongs to a person, and which parts of the week it can actually help with.
 pubDate: 2026-10-21
+image: /images/article-the-prompt-packs-expired.webp
+imageAlt: A man in headphones looks down at his phone in a small kitchen
 category: ai-and-the-church
 service:
   href: /how-we-work/

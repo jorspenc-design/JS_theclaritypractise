@@ -5,6 +5,8 @@ dek: A small setup that turns scattered chats into one place that knows your wor
 hook: If you want to get good at this, choose one and stay with it.
 excerpt: You don't need to try every new AI tool. Choose one, build a single project for one area of your work, give it your instructions and reference files, and keep coming back to it until it knows your voice.
 pubDate: 2026-11-16
+image: /images/article-choose-your-lane.webp
+imageAlt: A single wet road running straight through a forest
 category: ai-and-the-church
 service:
   href: /services/

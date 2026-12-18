@@ -1,6 +1,5 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import ImageBand from '../../components/ImageBand.astro';
 import ArchLine from '../../components/ArchLine.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import GuideForm from '../../components/GuideForm.astro';
@@ -79,10 +78,21 @@ const schema = {
     </div>
   </section>
 
-  {data.image && <ImageBand src={data.image} alt={data.imageAlt} position="center 50%" overlay="none" height="md" eager />}
-
   <section class="bg-paper py-16 md:py-20">
     <div class="max-w-6xl mx-auto px-6">
+      {data.image && (
+        <figure class="max-w-[680px] mb-12">
+          <img
+            src={data.image}
+            srcset={`${data.image.replace('.webp', '-800.webp')} 800w, ${data.image} 1600w`}
+            sizes="(max-width: 728px) 100vw, 680px"
+            alt={data.imageAlt ?? ''}
+            width="1600" height="900"
+            loading="eager" fetchpriority="high" decoding="async"
+            class="w-full aspect-[16/9] object-cover rounded-lg border border-stone"
+          />
+        </figure>
+      )}
       <article class="max-w-[680px] article-body">
         <Content />
       </article>

@@ -5,6 +5,8 @@ dek: Why leaders need a voice on technology, and why the incarnation matters mor
 hook: AI is the tool. The message is Jesus.
 excerpt: Pastors need a thoughtful voice on AI because their people are already asking about it. But AI is a means to an end. The end is the gospel, and in an age when machines sound like us, the incarnation tells us why being human still matters.
 pubDate: 2026-10-23
+image: /images/article-ai-is-the-tool.webp
+imageAlt: A wooden cross against an orange evening sky
 category: theology
 service:
   href: /how-we-work/

@@ -5,6 +5,8 @@ dek: More and more, and somehow less. On AI, the image of God, and never forgett
 hook: If you do more and more and more, weirdly, you feel less and less and less.
 excerpt: The pressure to produce more can leave us feeling less human. Scripture names why. We bear the image of God, and the Son of God became a man. Use the tools, but never forget that only people can create, love, pray and be present the way image bearers do.
 pubDate: 2026-11-05
+image: /images/article-the-need-to-be-human.webp
+imageAlt: Two people holding hands across a table with coffee cups
 category: theology
 service:
   href: /how-we-work/

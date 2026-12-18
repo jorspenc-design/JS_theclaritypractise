@@ -5,6 +5,8 @@ dek: An equal and opposite reaction. Five places to put the hours AI gives you.
 hook: For every action there's an equal and opposite reaction.
 excerpt: Research suggests most workers spend the time AI saves on more work, not on rest. If AI radically increases our output, we should just as radically increase the things that keep us human. Family, silence, nature, joy and prayer.
 pubDate: 2026-12-18
+image: /images/article-time-you-get-back.webp
+imageAlt: A mother and young child walking together down a green trail
 category: systems-and-leadership
 service:
   href: /how-we-work/

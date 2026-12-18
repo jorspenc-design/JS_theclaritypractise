@@ -5,6 +5,8 @@ dek: The work stays and the tools change. What Henry Ford can teach a church abo
 hook: AI is not changing what an organization needs.
 excerpt: Clarity is understanding how AI and your organization work together. The needs of a church stay the same; what changes is how the administrative work gets done. Clarity means knowing which parts are assembly and which parts are people.
 pubDate: 2026-10-29
+image: /images/article-what-i-mean-by-clarity.webp
+imageAlt: Fog filling a mountain valley in Glacier National Park as the morning clears
 category: systems-and-leadership
 service:
   href: /how-we-work/

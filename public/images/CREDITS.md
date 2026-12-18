@@ -13,3 +13,16 @@ Credited here anyway, with thanks.
 Photos were resized, slightly desaturated, and warmed to match the brand treatment.
 - laptop-team.jpg (category-ai.webp): Jud Mackrill, https://unsplash.com/photos/Of_m3hMsoAA
 - category-theology.webp and category-systems.webp are blurred crops of church-interior.jpg and js-speaking.jpg.
+
+Article header photos (Unsplash License):
+- article-the-prompt-packs-expired.jpg: Nubelson Fernandes, https://unsplash.com/photos/wWYU3-dRKdU
+- article-ai-is-the-tool.jpg: Aaron Burden, https://unsplash.com/photos/Ncn1jiEe-Wc
+- article-known-by-god.jpg: Ismael Paramo, https://unsplash.com/photos/8RBHKIyGi_w
+- article-what-i-mean-by-clarity.jpg: Matt Noble, https://unsplash.com/photos/4YtFlM95TJo
+- article-someone-elses-problems.jpg: Annie Spratt, https://unsplash.com/photos/HlYqFnlBnAs
+- article-stay-in-the-chat.jpg: Reyhan Aviseno, https://unsplash.com/photos/R3b_8Vl6yXg
+- article-the-need-to-be-human.jpg: Priscilla Du Preez, https://unsplash.com/photos/xM4wUnvbCKk
+- article-choose-your-lane.jpg: JKalina, https://unsplash.com/photos/kA-ffttr1v4
+- article-has-ai-come-for-your-job.jpg: Windows, https://unsplash.com/photos/241bwQl2uWE
+- article-time-you-get-back.jpg: João Reguengos, https://unsplash.com/photos/EBnz25FyLXs
+- article-how-a-small-church-can-start-using-ai.jpg: Fadhil Abhimantra, https://unsplash.com/photos/iSFhTWif0QI
