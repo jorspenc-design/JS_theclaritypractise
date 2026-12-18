@@ -13,11 +13,13 @@ const { counts, current } = Astro.props;
     <a
       href={`/articles/category/${c.slug}/`}
       aria-current={current === c.slug ? 'page' : undefined}
-      class={`group flex flex-col rounded-xl border p-7 transition-colors ${current === c.slug ? 'border-brass bg-ivory' : 'border-stone bg-ivory hover:border-brass'}`}
+      class={`group relative isolate flex min-h-[220px] flex-col overflow-hidden rounded-xl border p-7 transition-colors ${current === c.slug ? 'border-brass' : 'border-stone hover:border-brass'}`}
     >
+      <img src={c.image} alt="" width="900" height="600" loading="lazy" decoding="async" class="absolute inset-0 -z-20 h-full w-full object-cover scale-110" />
+      <span aria-hidden="true" class="absolute inset-0 -z-10 bg-ivory/[0.82] transition-colors group-hover:bg-ivory/[0.76]"></span>
       <span class="text-xs uppercase tracking-[0.14em] font-medium text-brass-ink">{counts[c.slug] ?? 0} {(counts[c.slug] ?? 0) === 1 ? 'article' : 'articles'}</span>
       <span class="mt-3 font-serif text-2xl font-semibold text-slate leading-snug group-hover:underline decoration-brass underline-offset-4">{c.label}</span>
-      <span class="mt-3 text-ink/80 leading-relaxed">{c.blurb}</span>
+      <span class="mt-3 text-ink leading-relaxed">{c.blurb}</span>
     </a>
   ))}
 </nav>

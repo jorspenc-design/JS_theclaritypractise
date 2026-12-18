@@ -11,3 +11,5 @@ Credited here anyway, with thanks.
 - fog-pines.jpg: Micah and Sammie Chaffin, https://unsplash.com/photos/m8rM-X6S54o
 
 Photos were resized, slightly desaturated, and warmed to match the brand treatment.
+- laptop-team.jpg (category-ai.webp): Jud Mackrill, https://unsplash.com/photos/Of_m3hMsoAA
+- category-theology.webp and category-systems.webp are blurred crops of church-interior.jpg and js-speaking.jpg.
