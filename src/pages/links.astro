@@ -15,7 +15,7 @@ let d = 320; // entrance delay for the links, in ms
 const next = () => `--d:${(d += 70)}ms`;
 ---
 
-<Layout title="Links" description="The newest article, the free guide, and a free Clarity Call with Joshua Spence." noindex hideGuidePrompt bare>
+<Layout title="Links" description="The newest article, free resources for pastors, and a free Clarity Call with Joshua Spence." noindex hideGuidePrompt bare>
   <div class="links-bg" aria-hidden="true">
     <video
       id="links-video"
@@ -45,6 +45,9 @@ const next = () => `--d:${(d += 70)}ms`;
         )}
         <a href="/guide/" class="glass rise" style={next()}>
           <span class="font-medium text-white">Free guide: A Pastor's Guide to AI</span>
+        </a>
+        <a href="/resources/" class="glass rise" style={next()}>
+          <span class="font-medium text-white">Free resources, including a church AI policy template</span>
         </a>
         <a href="/book/" class="glass rise" style={next()}>
           <span class="font-medium text-white">Book a free 30 minute Clarity Call</span>
