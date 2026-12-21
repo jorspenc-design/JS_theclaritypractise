@@ -1,165 +1,176 @@
 ---
-// The link in the Instagram bio points here. The newest article is always first,
-// so every social post can say "link in bio" and land people on the right piece.
-//
-// Background: a 30 second mountain fog loop (public/video/fog-loop.mp4), made for
-// this site, so no stock license applies. It is muted and loads only after the
-// page has loaded. People who ask for reduced motion, or who are on Save-Data or
-// a 2G connection, see the still poster instead.
+// The link in the Instagram bio points here. It works as a funnel, in four short groups:
+//   1. Start here: what the social posts send people to (newest article, then the free guide)
+//   2. Watch: the newest full-length YouTube video, with its own thumbnail
+//   3. Work with me: the free Clarity Call
+//   4. More to read: two more articles, then a link to all of them
+// The articles and the video fill themselves in, so publishing is all it takes to update this page.
+// Keep it short. If something new goes on, take something off.
 import Layout from '../layouts/Layout.astro';
-import ArchMark from '../components/ArchMark.astro';
 import { getPublishedArticles } from '../lib/articles';
+import { fetchLatestVideos, pickFeature, cleanTitle, CHANNEL_URL, CHANNEL_VIDEOS_URL } from '../lib/youtube';
 
 const [latest, ...older] = await getPublishedArticles();
-let d = 320; // entrance delay for the links, in ms
-const next = () => `--d:${(d += 70)}ms`;
+const video = pickFeature(await fetchLatestVideos(3));
+const small = (img?: string) => (img ?? '/images/church-interior.webp').replace('.webp', '-800.webp');
 ---
 
-<Layout title="Links" description="The newest article, the free guide, and a free Clarity Call with Joshua Spence." noindex hideGuidePrompt bare>
-  <div class="links-bg" aria-hidden="true">
-    <video
-      id="links-video"
-      class="links-video"
-      muted
-      loop
-      playsinline
-      preload="none"
-      poster="/video/fog-poster.jpg"
-      data-src="/video/fog-loop.mp4"
-    ></video>
-    <div class="links-shade"></div>
-  </div>
+<Layout title="Links" description="The newest article, the free guide, the latest video, and a free Clarity Call with Joshua Spence." noindex hideGuidePrompt bare>
+  <div class="links-page">
+    <header>
+      <img
+        class="cover"
+        src="/images/links-prayer.webp"
+        srcset="/images/links-prayer-800.webp 800w, /images/links-prayer.webp 1600w"
+        sizes="(min-width: 640px) 704px, 100vw"
+        alt="A small group standing together, praying over a friend"
+        width="1600" height="800" fetchpriority="high" decoding="async"
+      />
+      <div class="who">
+        <img class="face" src="/images/joshua-headshot-circle-224.webp" alt="Joshua Spence" width="112" height="112" decoding="async" />
+        <h1>Joshua Spence</h1>
+        <p>A human approach to systems and AI</p>
+      </div>
+    </header>
 
-  <section class="links-page relative z-10 min-h-[100svh] py-14 sm:py-20">
-    <div class="max-w-md mx-auto px-6 text-center text-white">
-      <div class="rise" style="--d:0ms"><ArchMark class="mx-auto w-12 text-white" /></div>
-      <h1 class="rise mt-5 font-serif text-[2.15rem] leading-tight font-semibold tracking-tight text-white" style="--d:110ms">Joshua Spence</h1>
-      <p class="rise mt-2 text-white/85" style="--d:210ms">A human approach to systems and AI</p>
-
-      <div class="mt-10 flex flex-col gap-3.5 text-left">
+    <div class="wrap">
+      <section aria-labelledby="start">
+        <h2 id="start">Start here</h2>
         {latest && (
-          <a href={`/articles/${latest.slug}/`} class="glass glass-feature rise" style={next()}>
-            <span class="text-[0.7rem] uppercase tracking-[0.16em] font-medium text-[#D9BE8E]">New article</span>
-            <span class="mt-2 block font-serif text-xl font-semibold leading-snug text-white">{latest.data.title}</span>
+          <a class="card feature" href={`/articles/${latest.slug}/`}>
+            <img src={small(latest.data.image)} alt="" width="800" height="450" decoding="async" />
+            <span class="text">
+              <span class="kind">New article</span>
+              <span class="title">{latest.data.title}</span>
+              <span class="go">Read the article</span>
+            </span>
           </a>
         )}
-        <a href="/guide/" class="glass rise" style={next()}>
-          <span class="font-medium text-white">Free guide: A Pastor's Guide to AI</span>
+        <a class="card row" href="/guide/">
+          <img class="book" src="/images/guide-cover-sm.jpg" alt="" width="96" height="124" decoding="async" />
+          <span class="text">
+            <span class="kind">Free guide</span>
+            <span class="title">A Pastor's Guide to AI</span>
+            <span class="go">Get the free guide</span>
+          </span>
         </a>
-        <a href="/book/" class="glass rise" style={next()}>
-          <span class="font-medium text-white">Book a free 30 minute Clarity Call</span>
+      </section>
+
+      <section aria-labelledby="watch">
+        <h2 id="watch">Watch</h2>
+        <a class="card feature" id="yt-card" href={video?.url ?? CHANNEL_VIDEOS_URL} data-id={video?.id ?? ''}>
+          <span class="frame">
+            <img id="yt-img" src={video?.thumbnail ?? '/images/js-hero-800.webp'} alt="" width="480" height="270" loading="lazy" decoding="async" />
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg></span>
+          </span>
+          <span class="text">
+            <span class="kind">Latest video</span>
+            <span class="title" id="yt-title">{video ? cleanTitle(video.title) : 'Watch on YouTube'}</span>
+            <span class="go">Watch on YouTube</span>
+          </span>
         </a>
-        {older.slice(0, 3).map((a) => (
-          <a href={`/articles/${a.slug}/`} class="glass rise" style={next()}>
-            <span class="text-white/90">{a.data.title}</span>
-          </a>
-        ))}
-        <a href="/articles/" class="soft-link rise mt-3" style={next()}>All articles</a>
-        <a href="https://www.linkedin.com/in/joshuarspence/" rel="me noopener noreferrer" target="_blank" class="soft-link rise" style={next()}>Connect on LinkedIn</a>
-        <a href="/" class="rise mt-6 block text-center text-xs tracking-[0.14em] uppercase text-white/60 hover:text-white transition-colors" style={next()}>joshuaspence.co</a>
-      </div>
+      </section>
+
+      <section aria-labelledby="work">
+        <h2 id="work">Work with me</h2>
+        <a class="card row dark" href="/book/">
+          <img src="/images/js-hero-800.webp" alt="" width="124" height="124" loading="lazy" decoding="async" />
+          <span class="text">
+            <span class="kind">Free, 30 minutes</span>
+            <span class="title">Book a Clarity Call</span>
+            <span class="go">Pick a time</span>
+          </span>
+        </a>
+      </section>
+
+      {older.length > 0 && (
+        <section aria-labelledby="read">
+          <h2 id="read">More to read</h2>
+          {older.slice(0, 2).map((a) => (
+            <a class="card row slim" href={`/articles/${a.slug}/`}>
+              <img src={small(a.data.image)} alt="" width="84" height="84" loading="lazy" decoding="async" />
+              <span class="text"><span class="title">{a.data.title}</span></span>
+            </a>
+          ))}
+          <a class="all" href="/articles/">See all articles</a>
+        </section>
+      )}
+
+      <nav class="foot" aria-label="Elsewhere">
+        <a href="/">joshuaspence.co</a>
+        <a href="https://www.linkedin.com/in/joshuarspence/" rel="me noopener">LinkedIn</a>
+        <a href={CHANNEL_URL} rel="me noopener">YouTube</a>
+      </nav>
     </div>
-  </section>
+  </div>
 </Layout>
 
-<style is:global>
-  body:has(.links-page) { background: #101915; }
-</style>
-
 <style>
-  .links-bg {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    background: #101915 url('/video/fog-poster.jpg') center / cover no-repeat;
+  .links-page { min-height: 100svh; background: #F7F3ED; color: #2B2B2B; }
+  .cover { display: block; width: 100%; height: clamp(170px, 24svh, 300px); object-fit: cover; object-position: 50% 32%; }
+  @media (min-width: 640px) {
+    header { padding-top: 1.5rem; }
+    .cover { width: min(44rem, 100% - 3rem); height: auto; aspect-ratio: 5 / 2; margin: 0 auto; border-radius: 12px; }
   }
-  .links-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    transition: opacity 1.6s ease;
-  }
-  .links-video.is-on { opacity: 1; }
-  .links-shade {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(9, 15, 13, 0.55) 0%, rgba(9, 15, 13, 0.18) 38%, rgba(9, 15, 13, 0.30) 70%, rgba(9, 15, 13, 0.62) 100%);
-  }
+  .who { text-align: center; padding: 0 1.5rem; }
+  .face { display: block; width: 104px; height: 104px; margin: -56px auto 0; border-radius: 50%; border: 4px solid #F7F3ED; position: relative; }
+  h1 { margin-top: 0.7rem; font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; font-size: 2rem; line-height: 1.15; letter-spacing: -0.01em; color: #101915; }
+  .who p { margin-top: 0.3rem; font-size: 1.0625rem; color: #6B6660; }
 
-  .glass {
-    display: block;
-    padding: 1.15rem 1.35rem;
-    border-radius: 14px;
-    background: rgba(11, 18, 16, 0.66);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-    backdrop-filter: blur(14px) saturate(140%);
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-  }
-  .glass:hover {
-    background: rgba(11, 18, 16, 0.78);
-    border-color: rgba(176, 141, 87, 0.65);
-    transform: translateY(-1px);
-  }
-  .glass:focus-visible,
-  .soft-link:focus-visible {
-    outline: 2px solid #D9BE8E;
-    outline-offset: 3px;
-  }
-  .glass-feature {
-    padding: 1.4rem 1.5rem;
-    border-left: 2px solid #B08D57;
-  }
-  /* Browsers without backdrop blur get a darker, still readable glass. */
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .glass { background: rgba(11, 18, 16, 0.86); }
-  }
+  .wrap { max-width: 30rem; margin: 0 auto; padding: 0 1.25rem 3.5rem; }
+  section { margin-top: 2.25rem; }
+  h2 { margin-bottom: 0.9rem; font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; font-size: 1.375rem; line-height: 1.2; color: #101915; }
 
-  .soft-link {
-    display: block;
-    text-align: center;
-    font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.82);
-    text-decoration: underline;
-    text-decoration-color: #B08D57;
-    text-underline-offset: 4px;
-  }
-  .soft-link:hover { color: #fff; }
+  .card { display: block; overflow: hidden; background: #FBF9F5; border: 1px solid #D9D2C5; border-radius: 12px; transition: border-color 0.2s ease; }
+  .card + .card { margin-top: 0.9rem; }
+  .card:hover { border-color: #B08D57; }
+  .card:focus-visible, .all:focus-visible, .foot a:focus-visible { outline: 3px solid #B08D57; outline-offset: 3px; }
+  .card span { display: block; }
+  .feature > img, .frame img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .feature .text { padding: 1.1rem 1.25rem 1.25rem; }
 
-  /* Entrance: name, title and logo rise in, then the links follow one by one. */
-  .rise {
-    opacity: 0;
-    transform: translateY(14px);
-    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) forwards;
-  }
-  @keyframes rise {
-    to { opacity: 1; transform: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .rise { opacity: 1; transform: none; animation: none; }
-    .links-video { display: none; }
-    .glass:hover { transform: none; }
-  }
+  .row { display: flex; align-items: stretch; }
+  .row > img { flex: none; width: 124px; height: auto; min-height: 124px; object-fit: cover; object-position: 50% 20%; }
+  .row > img.book { width: 96px; min-height: 0; height: 124px; margin: 0.9rem 0 0.9rem 0.9rem; border: 1px solid #D9D2C5; border-radius: 4px; }
+  .row .text { flex: 1; min-width: 0; padding: 1rem 1.15rem; align-self: center; }
+  .slim > img { width: 84px; min-height: 84px; }
+  .slim .title { font-size: 1.0625rem; }
+
+  .kind { font-size: 0.875rem; font-weight: 500; color: #8A6A3B; }
+  .title { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; font-size: 1.3125rem; line-height: 1.25; color: #101915; text-wrap: balance; }
+  .kind + .title { margin-top: 0.2rem; }
+  .go { margin-top: 0.55rem; font-size: 1rem; font-weight: 500; color: #101915; text-decoration: underline; text-decoration-color: #B08D57; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+
+  .dark { background: #101915; border-color: #101915; }
+  .dark .kind { color: #EFE7D8; }
+  .dark .title, .dark .go { color: #F7F3ED; }
+
+  .frame { position: relative; background: #101915; }
+  .card .play { position: absolute; left: 0.9rem; bottom: 0.9rem; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: #101915; color: #F7F3ED; }
+  .play svg { width: 22px; height: 22px; transform: translateX(1px); }
+
+  .all { display: inline-block; margin-top: 0.6rem; padding: 0.6rem 0; font-weight: 500; color: #101915; text-decoration: underline; text-decoration-color: #B08D57; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+  .foot { margin-top: 2.25rem; padding-top: 1.1rem; border-top: 1px solid #D9D2C5; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; }
+  .foot a { padding: 0.6rem 0; font-size: 0.9375rem; color: #6B6660; text-decoration: underline; text-underline-offset: 4px; }
 </style>
 
 <script>
-  // Start the fog loop only after the page has loaded, and only when it won't
-  // cost the visitor: no reduced motion, no Save-Data, no 2G connection.
-  const video = document.getElementById('links-video') as HTMLVideoElement | null;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  const slow = !!conn && (conn.saveData === true || /(^|-)2g$/.test(conn.effectiveType || ''));
+  // The page is built with the newest video already in it. This checks for a newer one,
+  // so a new upload shows up here within about an hour, with no rebuild.
+  import { pickFeature, cleanTitle, type Video } from '../lib/youtube';
 
-  function start() {
-    if (!video || reduce || slow) return;
-    video.src = video.dataset.src || '';
-    video.addEventListener('playing', () => video.classList.add('is-on'), { once: true });
-    video.play().catch(() => {});
-  }
-  if (document.readyState === 'complete') start();
-  else window.addEventListener('load', start, { once: true });
+  const card = document.getElementById('yt-card') as HTMLAnchorElement | null;
+  const img = document.getElementById('yt-img') as HTMLImageElement | null;
+  const title = document.getElementById('yt-title');
+  fetch('/api/latest-videos')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data: { videos?: Video[] } | null) => {
+      const v = pickFeature(data?.videos ?? []);
+      if (!v || !card || !img || !title || v.id === card.dataset.id) return;
+      card.href = v.url;
+      card.dataset.id = v.id;
+      img.src = v.thumbnail;
+      title.textContent = cleanTitle(v.title);
+    })
+    .catch(() => {});
 </script>
