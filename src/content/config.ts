@@ -20,6 +20,8 @@ const articles = defineCollection({
     // Optional header photo in public/images (name.webp plus name-800.webp).
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    /** Only if the share picture crops badly: where to center it, 0 (top) to 1 (bottom). */
+    imageFocus: z.number().min(0).max(1).optional(),
     // Every article links one service page and one other piece of writing.
     service: z.object({ href: z.string(), label: z.string() }),
     related: z.object({ href: z.string(), label: z.string() }),

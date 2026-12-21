@@ -7,6 +7,7 @@ excerpt: Pastors need a thoughtful voice on AI because their people are already 
 pubDate: 2026-10-23
 image: /images/article-ai-is-the-tool.webp
 imageAlt: A wooden cross against an orange evening sky
+imageFocus: 0.35
 category: theology
 service:
   href: /how-we-work/

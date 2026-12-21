@@ -57,7 +57,7 @@ const schema = {
 };
 ---
 
-<Layout title={data.title} description={data.description} ogType="article">
+<Layout title={data.title} description={data.description} ogType="article" {...(data.image ? { shareImage: `/og/${article.slug}.jpg`, shareImageAlt: data.imageAlt } : {})}>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
   <section class="relative overflow-hidden bg-gradient-to-b from-ivory to-[#F1EBE1] border-b border-stone/70">
