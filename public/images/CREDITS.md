@@ -26,3 +26,5 @@ Article header photos (Unsplash License):
 - article-has-ai-come-for-your-job.jpg: Windows, https://unsplash.com/photos/241bwQl2uWE
 - article-time-you-get-back.jpg: João Reguengos, https://unsplash.com/photos/EBnz25FyLXs
 - article-how-a-small-church-can-start-using-ai.jpg: Fadhil Abhimantra, https://unsplash.com/photos/iSFhTWif0QI
+- article-good-news-after-all.jpg: Vlad Sargu, https://unsplash.com/photos/9hKVp_pWqG0
+- good-news-shepherds-engraving.jpg: The New York Public Library (print, 1837 to 1842), https://unsplash.com/photos/FNEf5rqsz8g
