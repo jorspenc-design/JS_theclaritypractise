@@ -40,7 +40,7 @@ Does our value come from our work? From our voice? From our capabilities, our fr
 
 Or does it come from the plain, unshakable fact that God made us in his image, and knows us?
 
-"O Lord, You have searched me and known me" (Psalm 139:1, NKJV). David starts there, with being known, before he ever gets to being fearfully and wonderfully made. No AI can come against that. A companion app can remember your favorite song. It cannot know you the way your Maker knows you, and it cannot love you at the cost of a cross.
+"Lord, You have searched me and known me" (Psalm 139:1, NASB).[^3] David starts there, with being known, before he ever gets to being fearfully and wonderfully made. No AI can come against that. A companion app can remember your favorite song. It cannot know you the way your Maker knows you, and it cannot love you at the cost of a cross.
 
 ## Why this has become the cornerstone
 
@@ -58,3 +58,4 @@ I think you'll learn more from that conversation than from any article, mine inc
 
 [^1]: The Harris Poll, The Gen Z Weekend Report, survey of 4,100 U.S. adults including 603 Gen Z adults, May 28 to June 6, 2026. 51% of Gen Z reported weekend loneliness, the highest of any generation. [Summary in MediaPost](https://www.mediapost.com/publications/article/416937/report-finds-gen-z-is-the-loneliest-generation.html).
 [^2]: Common Sense Media, ["Talk, Trust, and Trade-Offs: How and Why Teens Use AI Companions"](https://www.commonsensemedia.org/research/why-teens-use-ai-companions), July 2025. Survey of 1,060 U.S. teens ages 13 to 17. 72% had used an AI companion; 31% found those conversations as satisfying as or more satisfying than talking with real friends.
+[^3]: Scripture quotations taken from the (NASB®) New American Standard Bible®, Copyright © 1960, 1971, 1977, 1995, 2020 by The Lockman Foundation. Used by permission. All rights reserved. [lockman.org](https://www.lockman.org)

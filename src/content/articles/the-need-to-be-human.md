@@ -43,7 +43,7 @@ So there has forever been an assault on what it means to be human, because the S
 
 It shouldn't surprise us, then, that the attack continues in our own season. It comes now through an ever-increasing press of isolation, through screens that keep us company without ever knowing us, and through the quiet suggestion that what you are worth is whatever you can output this week.
 
-The narrative hasn't changed. The deceiver still prowls like a lion, seeking whom he may devour (1 Peter 5:8).
+The narrative hasn't changed. The deceiver still "prowls around like a roaring lion, seeking someone to devour" (1 Peter 5:8, NASB).
 
 But we have to remember what it is he hates. It's the image, the marks of the divine that we carry. It's our ability to create, to love, to pray, to be present, to speak words that change lives, to be human. That is what it means to bear his image, and we can never forget it.
 

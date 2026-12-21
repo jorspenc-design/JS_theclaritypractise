@@ -76,7 +76,7 @@ None of that competes well with a notification. It waits until you get quiet.
 
 Go outside. Touch the grass. I mean that almost literally.
 
-There is a whole world outside these four walls that does not need you to log in. It was here before your inbox and it will be here after. The trees are not impressed by your output. I find there is something healing in being small for a little while, in weather you can't control, under a sky you didn't make. "The heavens declare the glory of God" (Psalm 19:1), and they do it whether or not we look up. But we do have to look up.
+There is a whole world outside these four walls that does not need you to log in. It was here before your inbox and it will be here after. The trees are not impressed by your output. I find there is something healing in being small for a little while, in weather you can't control, under a sky you didn't make. "The heavens tell of the glory of God" (Psalm 19:1, NASB),[^4] and they do it whether or not we look up. But we do have to look up.
 
 ## 4. Find what brings your heart joy
 
@@ -92,7 +92,7 @@ And then, prayer.
 
 I put it last because I want it to be the one you walk away with. Prayer is the place where our usefulness stops being the point. You come with nothing to show, and you are received.
 
-I am struck by how often the Gospels tell us that Jesus slipped away to pray. The crowds were growing, the needs were real, and people were coming from everywhere to be healed. "And he withdrew himself into the wilderness, and prayed" (Luke 5:16). He is fully God and fully man, and he did not treat time with the Father as something to fit in once the work was finished. If he withdrew, I don't know why I'd think I can manage without it.
+I am struck by how often the Gospels tell us that Jesus slipped away to pray. The crowds were growing, the needs were real, and people were coming from everywhere to be healed. "But Jesus Himself would often slip away to the wilderness and pray" (Luke 5:16, NASB). He is fully God and fully man, and he did not treat time with the Father as something to fit in once the work was finished. If he withdrew, I don't know why I'd think I can manage without it.
 
 ## Decide before the hour arrives
 
@@ -111,3 +111,4 @@ If any of this resonates, the door is open. I'd love to hear which of the five y
 [^1]: Anders Humlum and Emilie Vestergaard, ["Large Language Models, Small Labor Market Effects"](https://bfi.uchicago.edu/wp-content/uploads/2025/04/BFI_WP_2025-56-3.pdf), Becker Friedman Institute Working Paper 2025-56, University of Chicago, May 2025. Workers in Denmark who use AI chatbots for work; the shares overlap, so they add to more than 100%.
 [^2]: Wei Jiang, Junyoung Park, Rachel (Jiqiu) Xiao and Shen Zhang, ["AI and the Extended Workday"](https://www.nber.org/papers/w33536), NBER Working Paper 33536, 2025. American time diaries from 2004 to 2023; the paper reports an association.
 [^3]: Donghyun Suh and Samil Oh, ["Generative AI and the Reallocation of Time"](https://arxiv.org/abs/2602.12695), Bank of Korea, February 2026.
+[^4]: Scripture quotations taken from the (NASB®) New American Standard Bible®, Copyright © 1960, 1971, 1977, 1995, 2020 by The Lockman Foundation. Used by permission. All rights reserved. [lockman.org](https://www.lockman.org)
