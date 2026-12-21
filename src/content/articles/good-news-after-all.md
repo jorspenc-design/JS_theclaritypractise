@@ -27,7 +27,9 @@ For most of the last two years I helped lead Excellencies of Christ Ministries, 
 
 Sometimes, in all of that, it's easy to forget to look up. To take a step back and ask why.
 
-Now, the gospel, the message of Jesus, the beauty of the church, those are all the whys. But I mean the *why*. What is it that's causing me to give my life to this? It can be a very difficult life, and a very hard one, lacking in resources, in finances, and in opportunities. It's not for the faint of heart, and it's not glamorous, that's for sure.
+Now, the gospel, the message of Jesus, the beauty of the church, those are all the whys. But I mean the *why*. What is it that's causing me to give my life to this?
+
+It can be a very difficult life, lacking in resources, finances, and opportunities. It's not for the faint of heart, and sometimes it can be very unglamorous. If you don't do it for the right reasons, it will be a very long and difficult road. I'm just being honest about the hardships. I'm not saying it's not worth it.
 
 But it is always here, in Advent, as Christmas approaches, that I have to remind myself to take a step back and listen. To remember the good news of the manger, and that night when the angel said to the shepherds on the hill, "Do not be afraid; for behold, I bring you good news of great joy which will be for all the people" (Luke 2:10, NASB).[^1]
 
