@@ -30,4 +30,4 @@ Article header photos (Unsplash License):
 - good-news-shepherds-engraving.jpg: The New York Public Library (print, 1837 to 1842), https://unsplash.com/photos/FNEf5rqsz8g
 
 Links page (/links/) header:
-- links-prayer.jpg: Amonwat Dumkrut, https://unsplash.com/photos/4QtdAWmarsw (Unsplash License)
+- links-cloister.jpg: Farnaz Kohankhaki, https://unsplash.com/photos/gCSRzPaGqxo (Unsplash License). Same photo as the LinkedIn banner.

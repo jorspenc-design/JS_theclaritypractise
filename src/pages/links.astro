@@ -18,14 +18,16 @@ const small = (img?: string) => (img ?? '/images/church-interior.webp').replace(
 <Layout title="Links" description="The newest article, the free guide, the latest video, and a free Clarity Call with Joshua Spence." noindex hideGuidePrompt bare>
   <div class="links-page">
     <header>
-      <img
-        class="cover"
-        src="/images/links-prayer.webp"
-        srcset="/images/links-prayer-800.webp 800w, /images/links-prayer.webp 1600w"
-        sizes="(min-width: 640px) 704px, 100vw"
-        alt="A small group standing together, praying over a friend"
-        width="1600" height="800" fetchpriority="high" decoding="async"
-      />
+      <div class="cover">
+        <img
+          src="/images/links-cloister.webp"
+          srcset="/images/links-cloister-800.webp 800w, /images/links-cloister.webp 1600w"
+          sizes="(min-width: 640px) 704px, 100vw"
+          alt="Stone arches around a monastery courtyard in warm light"
+          width="1600" height="700" fetchpriority="high" decoding="async"
+        />
+        <p>Systems for the mission.<br />Mission for the gospel.</p>
+      </div>
       <div class="who">
         <img class="face" src="/images/joshua-headshot-circle-224.webp" alt="Joshua Spence" width="112" height="112" decoding="async" />
         <h1>Joshua Spence</h1>
@@ -107,7 +109,11 @@ const small = (img?: string) => (img ?? '/images/church-interior.webp').replace(
 
 <style>
   .links-page { min-height: 100svh; background: #F7F3ED; color: #2B2B2B; }
-  .cover { display: block; width: 100%; height: clamp(170px, 24svh, 300px); object-fit: cover; object-position: 50% 32%; }
+  .cover { position: relative; height: clamp(210px, 28svh, 300px); overflow: hidden; background: #101915; }
+  .cover img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .cover::after { content: ''; position: absolute; inset: 0; background: rgb(24 16 8 / 0.56); }
+  /* The bottom padding keeps the words clear of the round photo that overlaps this banner. */
+  .cover p { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; padding: 0 1rem 52px; text-align: center; font-family: 'Fraunces Variable', Georgia, serif; font-weight: 500; font-size: clamp(1.5rem, 7vw, 2.25rem); line-height: 1.25; color: #F7F3ED; }
   @media (min-width: 640px) {
     header { padding-top: 1.5rem; }
     .cover { width: min(44rem, 100% - 3rem); height: auto; aspect-ratio: 5 / 2; margin: 0 auto; border-radius: 12px; }
