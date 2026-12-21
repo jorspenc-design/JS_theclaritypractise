@@ -7,6 +7,9 @@ export const CHANNEL_URL = 'https://www.youtube.com/@JoshuaRossSpence_Official';
 export const CHANNEL_VIDEOS_URL = `${CHANNEL_URL}/videos`;
 export const SUBSCRIBE_URL = `${CHANNEL_URL}?sub_confirmation=1`;
 export const FEED_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
+// The channel's full-length uploads only. The channel feed above lists just the newest 15 uploads,
+// so a long run of Shorts could push every full-length video out of it.
+export const LONG_FORM_FEED_URL = `https://www.youtube.com/feeds/videos.xml?playlist_id=${CHANNEL_ID.replace(/^UC/, 'UULF')}`;
 
 export interface Video {
   id: string;
@@ -41,12 +44,15 @@ export function snippet(text: string, max = 220): string {
   return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,.;:]$/, '') + '…';
 }
 
+// Site rule (Joshua, Dec 21, 2026): only full-length videos appear anywhere on the site, never Shorts.
+// YouTube marks a Short by its link: /shorts/ID instead of /watch?v=ID.
 export function parseFeed(xml: string, limit = 3): Video[] {
   const entries = xml.match(/<entry>[\s\S]*?<\/entry>/g) ?? [];
   return entries
     .map((e) => {
       const id = pick(e, 'yt:videoId');
       if (!/^[\w-]{6,20}$/.test(id)) return null;
+      if (/<link[^>]+href="[^"]*\/shorts\//.test(e)) return null;
       return {
         id,
         title: pick(e, 'title'),
@@ -61,15 +67,20 @@ export function parseFeed(xml: string, limit = 3): Video[] {
     .slice(0, limit);
 }
 
-/** Fetch and parse the feed. Never throws: returns [] on any failure. */
-export async function fetchLatestVideos(limit = 3, timeoutMs = 5000): Promise<Video[]> {
+async function readFeed(url: string, limit: number, timeoutMs: number): Promise<Video[]> {
   try {
-    const res = await fetch(FEED_URL, { signal: AbortSignal.timeout(timeoutMs) });
+    const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
     if (!res.ok) return [];
     return parseFeed(await res.text(), limit);
   } catch {
     return [];
   }
+}
+
+/** Newest full-length videos. Never throws: returns [] on any failure. */
+export async function fetchLatestVideos(limit = 3, timeoutMs = 5000): Promise<Video[]> {
+  const longForm = await readFeed(LONG_FORM_FEED_URL, limit, timeoutMs);
+  return longForm.length ? longForm : readFeed(FEED_URL, limit, timeoutMs);
 }
 
 export function formatDate(iso: string): string {
