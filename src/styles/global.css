@@ -140,14 +140,14 @@
 }
 .bg-ashlar-dark::before { filter: invert(1); opacity: 0.08; }
 
-/* Real stone behind the four questions on the homepage: the Western Wall, softly blurred.
+/* Real stone behind long sections (home, how we work, speaking, about): the Western Wall, softly blurred.
    The ivory veil is heaviest behind the words so they stay easy to read. */
 .bg-wall { position: relative; isolation: isolate; }
 .bg-wall::before {
   content: '';
   position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(180deg, rgb(247 243 237 / 0.86) 0%, rgb(247 243 237 / 0.8) 45%, rgb(247 243 237 / 0.5) 100%),
+    linear-gradient(180deg, rgb(247 243 237 / 0.86) 0%, rgb(247 243 237 / 0.76) 50%, rgb(247 243 237 / 0.8) 100%),
     url("/images/western-wall-800.webp") center / cover;
   pointer-events: none;
 }

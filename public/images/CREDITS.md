@@ -32,5 +32,5 @@ Article header photos (Unsplash License):
 Links page (/links/) header:
 - links-cloister.jpg: Farnaz Kohankhaki, https://unsplash.com/photos/gCSRzPaGqxo (Unsplash License). Same photo as the LinkedIn banner.
 
-Homepage, behind the four questions:
+Stone background on Home, How We Work, Speaking and About:
 - western-wall.jpg: Ilanit Ohana, Western Wall, Jerusalem, https://unsplash.com/photos/m1q4GE4eN1k (Unsplash License). Warmed and blurred.
