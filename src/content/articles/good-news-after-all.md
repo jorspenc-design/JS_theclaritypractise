@@ -57,6 +57,20 @@ And in coming that way, He shows us that no matter the circumstances, peace, joy
 
 Through all of the hardship, there is something beautiful in this.
 
-So as I look at this Christmas, and as I look toward Christ, I'm reminded that maybe, just maybe, this is good news after all.
+## What happens when we light the candles
+
+Every Advent, no matter what's happening, I find myself in a pile of tears. I don't know what it is. I don't know how it is. Every time we light that first candle, and we set ourselves to remember hope, and that Jesus came into a hopeless situation, I'm broken. I feel seen. I feel known, because I do feel hopeless.
+
+And there's something about remembering that Jesus comes into the midst of our hopelessness to bring us hope. It's not through power, finances, or prestige that He saves us. He reminds us that He is the answer to hopelessness, to despair, to loss. He is the one who draws near.
+
+There's something about lighting that candle for peace, because no matter what is going on, I always need the peace, and the Christmas season seems to be one of the busiest of the whole year.
+
+There's lighting the candle for joy, and remembering that my joy is not based on my circumstances, my finances, my opportunities, my career, or even my friendships and my family. Joy is a person. He is the reason for the season, and I don't mean that tongue in cheek.
+
+And ultimately, as we light that fourth candle, it's for the sake of love. For the sake of love, Jesus comes, and He empowers us to have that love, that heavenly love, that otherworldly love, because He brought it to us first.
+
+There is something about this Advent season, about Christmas, that pulls me out of my junk, my misery, my despair, and says, "Look up. Go across the hills and come down to this little village in Bethlehem. See that God has become man, that He has taken on your burdens, your form, your very likeness, in order to walk with you, to talk with you, to be close to you. See that He brings you hope, peace, joy, and love, and that there is no other answer on this earth than this Christ child."
+
+So whatever place you find yourself in, the darkest of darks, the darkest of nights, whether it's hopeless, or joyless, or filled with anxiety and fear, that swaddled babe in the manger reminds us that maybe, just maybe, this is good news after all.
 
 [^1]: Scripture quotations taken from the (NASB®) New American Standard Bible®, Copyright © 1960, 1971, 1977, 1995, 2020 by The Lockman Foundation. Used by permission. All rights reserved. [lockman.org](https://www.lockman.org)
