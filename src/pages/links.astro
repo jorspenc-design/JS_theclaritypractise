@@ -8,10 +8,10 @@
 // Keep it short. If something new goes on, take something off.
 import Layout from '../layouts/Layout.astro';
 import { getPublishedArticles } from '../lib/articles';
-import { fetchLatestVideos, pickFeature, cleanTitle, CHANNEL_URL, CHANNEL_VIDEOS_URL } from '../lib/youtube';
+import { fetchLatestVideos, cleanTitle, CHANNEL_URL, CHANNEL_VIDEOS_URL } from '../lib/youtube';
 
 const [latest, ...older] = await getPublishedArticles();
-const video = pickFeature(await fetchLatestVideos(3));
+const [video] = await fetchLatestVideos(1);
 const small = (img?: string) => (img ?? '/images/church-interior.webp').replace('.webp', '-800.webp');
 ---
 
@@ -157,7 +157,7 @@ const small = (img?: string) => (img ?? '/images/church-interior.webp').replace(
 <script>
   // The page is built with the newest video already in it. This checks for a newer one,
   // so a new upload shows up here within about an hour, with no rebuild.
-  import { pickFeature, cleanTitle, type Video } from '../lib/youtube';
+  import { cleanTitle, type Video } from '../lib/youtube';
 
   const card = document.getElementById('yt-card') as HTMLAnchorElement | null;
   const img = document.getElementById('yt-img') as HTMLImageElement | null;
@@ -165,7 +165,7 @@ const small = (img?: string) => (img ?? '/images/church-interior.webp').replace(
   fetch('/api/latest-videos')
     .then((r) => (r.ok ? r.json() : null))
     .then((data: { videos?: Video[] } | null) => {
-      const v = pickFeature(data?.videos ?? []);
+      const v = data?.videos?.[0];
       if (!v || !card || !img || !title || v.id === card.dataset.id) return;
       card.href = v.url;
       card.dataset.id = v.id;

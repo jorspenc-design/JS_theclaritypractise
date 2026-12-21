@@ -89,10 +89,5 @@ export function formatDate(iso: string): string {
   return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/New_York' });
 }
 
-/** Newest full-length video. Shorts carry hashtags in their titles, so they are skipped when a longer video exists. */
-export function pickFeature(videos: Video[]): Video | undefined {
-  return videos.find((v) => !/#\w/.test(v.title)) ?? videos[0];
-}
-
 /** Title without trailing hashtags. */
 export const cleanTitle = (t: string) => t.replace(/\s*#[\w-]+/g, '').trim();
