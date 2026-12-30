@@ -16,7 +16,7 @@ related:
   label: The time you get back
 topics: [prayer, silence and solitude, family rhythms, digital boundaries, pastoral health, friendship, AI]
 citations: []
-draft: true
+draft: false
 ---
 
 I'm staying grounded in 2027 with four practices: 30 minutes a day with the Lord and zero technology, time with my family that I treat as sacred, care for my actual body, and friendships that have nothing to do with work. AI may get faster and crazier than ever this year. I want to meet it with my feet on the ground.
