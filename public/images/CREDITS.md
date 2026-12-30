@@ -28,6 +28,7 @@ Article header photos (Unsplash License):
 - article-how-a-small-church-can-start-using-ai.jpg: Fadhil Abhimantra, https://unsplash.com/photos/iSFhTWif0QI
 - article-good-news-after-all.jpg: Vlad Sargu, https://unsplash.com/photos/9hKVp_pWqG0
 - good-news-shepherds-engraving.jpg: The New York Public Library (print, 1837 to 1842), https://unsplash.com/photos/FNEf5rqsz8g
+- article-grounded-in-2027.jpg: Joshua Spence's own photo, Abbey of Gethsemani, Kentucky, September 11, 2026
 
 Links page (/links/) header:
 - links-cloister.jpg: Farnaz Kohankhaki, https://unsplash.com/photos/gCSRzPaGqxo (Unsplash License). Same photo as the LinkedIn banner.
